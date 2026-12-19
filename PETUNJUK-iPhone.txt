@@ -1,17 +1,20 @@
-SERVICE DRONE KENDARI — OFFLINE IPHONE V4
+SERVICE DRONE KENDARI V6 — PETUNJUK iPHONE
 
-Fitur: kasir, service drone, foto penerimaan, status dan riwayat perbaikan, stok, pengeluaran, laporan sederhana, nota, pesan WhatsApp (perlu internet), ekspor CSV, backup dan pulihkan backup JSON.
+PEMBARUAN V6
+1. Garansi jasa dapat dipilih pada setiap registrasi service: tanpa garansi, 7, 14, 30, 60, atau 90 hari.
+2. Kolom diagnosa teknisi dan foto hasil perbaikan tersedia.
+3. Nota service memuat data pelanggan/unit, diagnosa, rincian biaya, dokumentasi, riwayat, serta ketentuan dan masa garansi.
+4. Nota dibuat melalui menu Nota. Pada iPhone, gunakan tombol Bagikan/Share atau opsi Cetak pada tampilan nota, lalu buka pratinjau cetak dengan gerakan memperbesar (pinch-out) dan pilih Bagikan > Simpan ke File untuk menyimpan PDF.
 
-PENTING UNTUK IPHONE:
-1. PWA di iPhone perlu dibuka pertama kali melalui alamat HTTPS untuk instalasi dan menyimpan file aplikasi. ZIP ini tidak dapat langsung dipasang dengan mengetuk index.html.
-2. Unggah SEMUA isi folder ini ke hosting HTTPS statis.
-3. Buka alamatnya di Safari, pilih Share > Add to Home Screen > Add.
-4. Buka aplikasi dari ikon layar utama saat internet tersedia agar cache terisi.
-5. Data transaksi disimpan lokal pada penyimpanan aplikasi/browser iPhone ini dan tidak otomatis berpindah ke perangkat lain.
-6. Backup manual: tekan tombol Backup di header. Simpan file JSON ke aplikasi Files atau iCloud Drive.
-7. Pulihkan data: tekan Pulihkan dan pilih file backup JSON. Pemulihan mengganti data yang ada; buat backup terlebih dahulu.
-8. Jangan hapus data situs/aplikasi atau uninstall sebelum backup. Penghapusan data Safari dapat menghapus data lokal.
-9. WhatsApp dan fitur eksternal memerlukan internet. Fitur inti kasir dan service dapat digunakan offline setelah instalasi dan cache selesai.
+PEMASANGAN / PEMBARUAN
+- Buka alamat GitHub Pages aplikasi saat terhubung internet.
+- Untuk memperbarui file, unggah isi paket V6 ke repository GitHub yang sama dan commit perubahan (replace file lama).
+- Setelah GitHub Pages selesai memperbarui, buka ulang aplikasi di Safari. Jika masih versi lama, tutup tab aplikasi, buka kembali, lalu refresh.
+- Tambahkan ke Layar Utama melalui tombol Bagikan > Tambahkan ke Layar Utama.
 
-CATATAN:
-Ini PWA offline, bukan aplikasi App Store native. Untuk instalasi awal diperlukan internet dan hosting HTTPS. Kapasitas penyimpanan lokal mengikuti ruang tersedia dan kebijakan iOS.
+PENTING TENTANG OFFLINE & DATA
+- Setelah aplikasi dan aset berhasil dimuat saat online, fitur aplikasi dapat digunakan offline.
+- Data disimpan lokal pada browser/perangkat. Data tidak otomatis tersinkron ke perangkat lain.
+- Lakukan Backup dari aplikasi secara berkala dan simpan file JSON di app File/iCloud Drive atau media lain.
+- Jangan hapus data situs/browser sebelum memastikan file backup tersimpan.
+- Untuk memindahkan data, gunakan tombol Pulihkan dan pilih file backup JSON.
