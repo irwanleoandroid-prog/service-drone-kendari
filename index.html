@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SDK Kasir"><link rel="manifest" href="manifest.json">
-<title>Service Drone Kendari V9.6</title>
+<title>Service Drone Kendari V9.6.1</title>
 <style>
 :root{--bg:#080e19;--panel:#101a2b;--panel2:#162238;--line:#26364f;--txt:#edf4ff;--muted:#91a3bd;--blue:#3b82f6;--cyan:#22d3ee;--green:#22c55e;--red:#fb7185;--amber:#fbbf24}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#17335b 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -240,7 +240,7 @@ function printService(i){
  body.compact .sheet{width:80mm;min-height:0;margin:10px auto;padding:7mm;border-top-width:5px}body.compact .head{gap:8px;padding-bottom:8px}body.compact .logo{width:48px;height:48px}body.compact .brand h1{font-size:14px}body.compact .brand p{font-size:9px}body.compact .brand .contact{font-size:8px}body.compact .doc-title h2{font-size:14px}body.compact .meta{grid-template-columns:1fr;font-size:10px}body.compact .box{padding:8px;margin-top:8px}body.compact .box h3{font-size:10px}body.compact .box p,body.compact td{font-size:10px}body.compact .qr{width:70px;height:70px}body.compact .sign{margin-top:35px;font-size:10px}
  @media print{body{background:white}.toolbar{display:none}.sheet{margin:0 auto;box-shadow:none}body.compact .sheet{width:80mm;padding:5mm}@page{size:A4;margin:0}}
  @media(max-width:850px){.sheet{width:100%;min-height:0;margin:0;padding:18px}.head{gap:10px}.logo{width:60px;height:60px}.brand h1{font-size:17px}}
- </style></head><body><div class="toolbar"><button onclick="window.print()">⬇ Simpan PDF / Cetak</button><button class="secondary" onclick="setFormat('a4')">Nota A4</button><button class="secondary" onclick="setFormat('compact')">Nota Ringkas 80 mm</button></div>
+ </style></head><body><div class="toolbar"><button onclick="window.focus();window.print()">⬇ Cetak / Simpan PDF</button><button class="secondary" onclick="setFormat('a4')">Nota A4</button><button class="secondary" onclick="setFormat('compact')">Nota Ringkas 80 mm</button></div>
  <style id="pageSize">@page{size:A4;margin:0}</style><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp" alt="Logo Service Drone Kendari"><div class="brand"><h1>SERVICE DRONE KENDARI</h1><p>Kasir & Manajemen Service Drone</p><p class="contact">BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara</p><p class="contact">WhatsApp: 0811-4091-1550</p><p>Nota penerimaan, pemeriksaan, dan pengerjaan drone</p></div></div>
  <div class="doc-title"><h2>BUKTI SERVICE DRONE</h2><span class="tag">${esc(s.status)}</span></div>
  <div class="meta"><p><b>No. Service</b><br>${esc(s.id)}<br><b>Tanggal masuk</b><br>${esc(s.date)}</p><p><b>Garansi jasa</b><br>${days?days+' hari':'Tanpa garansi'}<br><b>Status pengerjaan</b><br>${esc(s.status)}<br><b>Status garansi</b><br>${esc(warrantyState)}</p></div>
