@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SDK Kasir"><link rel="manifest" href="manifest.json">
-<title>Service Drone Kendari V9.6.1</title>
+<title>Service Drone Kendari V9.6.2</title>
 <style>
 :root{--bg:#080e19;--panel:#101a2b;--panel2:#162238;--line:#26364f;--txt:#edf4ff;--muted:#91a3bd;--blue:#3b82f6;--cyan:#22d3ee;--green:#22c55e;--red:#fb7185;--amber:#fbbf24}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#17335b 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -240,7 +240,7 @@ function printService(i){
  body.compact .sheet{width:80mm;min-height:0;margin:10px auto;padding:7mm;border-top-width:5px}body.compact .head{gap:8px;padding-bottom:8px}body.compact .logo{width:48px;height:48px}body.compact .brand h1{font-size:14px}body.compact .brand p{font-size:9px}body.compact .brand .contact{font-size:8px}body.compact .doc-title h2{font-size:14px}body.compact .meta{grid-template-columns:1fr;font-size:10px}body.compact .box{padding:8px;margin-top:8px}body.compact .box h3{font-size:10px}body.compact .box p,body.compact td{font-size:10px}body.compact .qr{width:70px;height:70px}body.compact .sign{margin-top:35px;font-size:10px}
  @media print{body{background:white}.toolbar{display:none}.sheet{margin:0 auto;box-shadow:none}body.compact .sheet{width:80mm;padding:5mm}@page{size:A4;margin:0}}
  @media(max-width:850px){.sheet{width:100%;min-height:0;margin:0;padding:18px}.head{gap:10px}.logo{width:60px;height:60px}.brand h1{font-size:17px}}
- </style></head><body><div class="toolbar"><button onclick="window.focus();window.print()">⬇ Cetak / Simpan PDF</button><button class="secondary" onclick="setFormat('a4')">Nota A4</button><button class="secondary" onclick="setFormat('compact')">Nota Ringkas 80 mm</button></div>
+ </style></head><body><div class="toolbar"><button onclick="shareNotaPDF()">⬇ Buat / Bagikan PDF</button><button class="secondary" onclick="window.print()">Cetak</button><button class="secondary" onclick="setFormat('a4')">Nota A4</button><button class="secondary" onclick="setFormat('compact')">Nota Ringkas 80 mm</button></div>
  <style id="pageSize">@page{size:A4;margin:0}</style><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp" alt="Logo Service Drone Kendari"><div class="brand"><h1>SERVICE DRONE KENDARI</h1><p>Kasir & Manajemen Service Drone</p><p class="contact">BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara</p><p class="contact">WhatsApp: 0811-4091-1550</p><p>Nota penerimaan, pemeriksaan, dan pengerjaan drone</p></div></div>
  <div class="doc-title"><h2>BUKTI SERVICE DRONE</h2><span class="tag">${esc(s.status)}</span></div>
  <div class="meta"><p><b>No. Service</b><br>${esc(s.id)}<br><b>Tanggal masuk</b><br>${esc(s.date)}</p><p><b>Garansi jasa</b><br>${days?days+' hari':'Tanpa garansi'}<br><b>Status pengerjaan</b><br>${esc(s.status)}<br><b>Status garansi</b><br>${esc(warrantyState)}</p></div>
@@ -252,7 +252,48 @@ function printService(i){
  ${s.photo||s.repairPhoto?'<div class="box"><h3>Dokumentasi kondisi unit</h3><div class="photos">'+(s.photo?'<div class="photo-wrap"><p><b>Kondisi saat diterima</b></p><img class="photo" src="'+s.photo+'"></div>':'')+(s.repairPhoto?'<div class="photo-wrap"><p><b>Hasil setelah perbaikan</b></p><img class="photo" src="'+s.repairPhoto+'"></div>':'')+'</div></div>':''}
  <div class="box history"><h3>Riwayat pengerjaan</h3>${(s.history||[]).map(h=>'<p>'+esc(h.date)+' — <b>'+esc(h.status)+'</b><br>'+esc(h.note)+'</p>').join('')||'<p>Belum ada riwayat.</p>'}</div>
  <div class="box"><div class="qrrow"><img class="qr" src="${qrUrl}" alt="QR detail service"><p><b>Identitas nota</b><br>Scan QR untuk membaca identitas service ini.<br><span style="color:#64748b;font-size:10px">QR dibuat melalui layanan daring; perlu internet saat memuat QR.</span></p></div></div>
- <p style="margin-top:18px">Terima kasih telah mempercayakan perangkat Anda kepada Service Drone Kendari.</p><div class="sign"><div>Pelanggan</div><div>Teknisi / Service Drone Kendari</div></div><div class="foot"><b>SERVICE DRONE KENDARI</b><br>BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara<br>WhatsApp: 0811-4091-1550 • Simpan nota ini sebagai bukti penerimaan dan pengerjaan service.</div></main><script>function setFormat(mode){document.body.classList.toggle("compact",mode==="compact");document.getElementById("pageSize").textContent=mode==="compact"?"@page{size:80mm auto;margin:0}":"@page{size:A4;margin:0}"}<\/script></body></html>`;
+ <p style="margin-top:18px">Terima kasih telah mempercayakan perangkat Anda kepada Service Drone Kendari.</p><div class="sign"><div>Pelanggan</div><div>Teknisi / Service Drone Kendari</div></div><div class="foot"><b>SERVICE DRONE KENDARI</b><br>BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara<br>WhatsApp: 0811-4091-1550 • Simpan nota ini sebagai bukti penerimaan dan pengerjaan service.</div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script><script>
+function setFormat(mode){
+ document.body.classList.toggle("compact",mode==="compact");
+ document.getElementById("pageSize").textContent=mode==="compact"?"@page{size:80mm auto;margin:0}":"@page{size:A4;margin:0}";
+}
+async function shareNotaPDF(){
+ const button=document.querySelector(".toolbar button");
+ const oldLabel=button.textContent;
+ button.disabled=true;button.textContent="Menyiapkan PDF…";
+ try{
+  if(typeof html2pdf!=="function") throw new Error("Library PDF belum termuat. Pastikan internet aktif, lalu coba lagi.");
+  const sheet=document.querySelector(".sheet");
+  const isCompact=document.body.classList.contains("compact");
+  const fileName="Nota-Service-"+${esc(s.id)}+".pdf";
+  const options={
+   margin:isCompact?3:8,
+   filename:fileName,
+   image:{type:"jpeg",quality:0.96},
+   html2canvas:{scale:1.5,useCORS:true,backgroundColor:"#ffffff",logging:false},
+   jsPDF:{unit:"mm",format:isCompact?[80,297]:"a4",orientation:"portrait"},
+   pagebreak:{mode:["css","legacy"]}
+  };
+  const blob=await html2pdf().set(options).from(sheet).outputPdf("blob");
+  const file=new File([blob],fileName,{type:"application/pdf"});
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:"Nota Service Drone Kendari",text:"Nota service "+${esc(s.id)}});
+  }else{
+   const url=URL.createObjectURL(blob);
+   const link=document.createElement("a");link.href=url;link.download=fileName;
+   link.textContent="Unduh PDF";link.style.cssText="display:block;margin:12px auto;padding:12px;background:#2563eb;color:white;text-align:center;border-radius:8px;width:max-content";
+   document.querySelector(".toolbar").after(link);
+   alert("PDF sudah dibuat. Tekan tautan Unduh PDF untuk menyimpan atau membagikannya.");
+   setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+ }catch(error){
+  if(error && error.name==="AbortError"){return;}
+  alert("PDF belum berhasil dibuat: "+(error && error.message ? error.message : "Terjadi kendala")+". Pastikan internet aktif. Anda masih dapat mencoba tombol Cetak.");
+ }finally{
+  button.disabled=false;button.textContent=oldLabel;
+ }
+}
+<\/script></body></html>`;
  let wv=window.open('','_blank');if(!wv){alert('Popup diblokir. Izinkan pop-up untuk aplikasi ini, lalu tekan Nota kembali.');return}wv.document.open();wv.document.write(html);wv.document.close();
 }
 function sendPickupWA(i){
