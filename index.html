@@ -265,7 +265,7 @@ async function shareNotaPDF(){
   if(typeof html2pdf!=="function") throw new Error("Library PDF belum termuat. Pastikan internet aktif, lalu coba lagi.");
   const sheet=document.querySelector(".sheet");
   const isCompact=document.body.classList.contains("compact");
-  const fileName="Nota-Service-"+${esc(s.id)}+".pdf";
+  const fileName="Nota-Service-"+${JSON.stringify(s.id)}+".pdf";
   const options={
    margin:isCompact?3:8,
    filename:fileName,
