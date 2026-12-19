@@ -277,7 +277,7 @@ async function shareNotaPDF(){
   const blob=await html2pdf().set(options).from(sheet).outputPdf("blob");
   const file=new File([blob],fileName,{type:"application/pdf"});
   if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-   await navigator.share({files:[file],title:"Nota Service Drone Kendari",text:"Nota service "+${esc(s.id)}});
+   await navigator.share({files:[file],title:"Nota Service Drone Kendari",text:"Nota service "+${JSON.stringify(s.id)}});
   }else{
    const url=URL.createObjectURL(blob);
    const link=document.createElement("a");link.href=url;link.download=fileName;
