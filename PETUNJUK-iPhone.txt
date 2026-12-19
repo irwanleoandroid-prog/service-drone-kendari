@@ -1,0 +1,17 @@
+SERVICE DRONE KENDARI — OFFLINE IPHONE V4
+
+Fitur: kasir, service drone, foto penerimaan, status dan riwayat perbaikan, stok, pengeluaran, laporan sederhana, nota, pesan WhatsApp (perlu internet), ekspor CSV, backup dan pulihkan backup JSON.
+
+PENTING UNTUK IPHONE:
+1. PWA di iPhone perlu dibuka pertama kali melalui alamat HTTPS untuk instalasi dan menyimpan file aplikasi. ZIP ini tidak dapat langsung dipasang dengan mengetuk index.html.
+2. Unggah SEMUA isi folder ini ke hosting HTTPS statis.
+3. Buka alamatnya di Safari, pilih Share > Add to Home Screen > Add.
+4. Buka aplikasi dari ikon layar utama saat internet tersedia agar cache terisi.
+5. Data transaksi disimpan lokal pada penyimpanan aplikasi/browser iPhone ini dan tidak otomatis berpindah ke perangkat lain.
+6. Backup manual: tekan tombol Backup di header. Simpan file JSON ke aplikasi Files atau iCloud Drive.
+7. Pulihkan data: tekan Pulihkan dan pilih file backup JSON. Pemulihan mengganti data yang ada; buat backup terlebih dahulu.
+8. Jangan hapus data situs/aplikasi atau uninstall sebelum backup. Penghapusan data Safari dapat menghapus data lokal.
+9. WhatsApp dan fitur eksternal memerlukan internet. Fitur inti kasir dan service dapat digunakan offline setelah instalasi dan cache selesai.
+
+CATATAN:
+Ini PWA offline, bukan aplikasi App Store native. Untuk instalasi awal diperlukan internet dan hosting HTTPS. Kapasitas penyimpanan lokal mengikuti ruang tersedia dan kebijakan iOS.
