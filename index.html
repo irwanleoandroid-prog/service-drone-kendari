@@ -14,7 +14,23 @@ nav{display:flex;gap:7px;overflow:auto;padding:8px 0 15px;scrollbar-width:none}n
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:linear-gradient(145deg,var(--panel),#0e1726);border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:24px;font-weight:750;margin-top:8px}.stat .ico{float:right;font-size:21px}.section{margin-top:20px}.section h2{font-size:17px;margin:0 0 12px}.actions{display:flex;gap:8px;flex-wrap:wrap}
 button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue);color:white;font-weight:650;cursor:pointer}.btn.secondary,button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}button.danger{background:#7f1d1d}button.green{background:#15803d}
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}input,select,textarea{width:100%;background:#091321;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px;font:inherit;outline:none}textarea{min-height:78px;resize:vertical}.full{grid-column:1/-1}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600;background:#111d30}tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:11px;background:#1e3a5f;color:#bfdbfe}.pill.done{background:#123c2a;color:#86efac}.pill.wait{background:#493514;color:#fde68a}.empty{padding:24px;text-align:center;color:var(--muted)}.hidden{display:none!important}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.right{margin-left:auto}.notice{border:1px solid #245078;background:#102b43;padding:12px;border-radius:12px;color:#cceaff;font-size:13px}.money{font-variant-numeric:tabular-nums}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.itemline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.bottom{position:fixed;bottom:0;left:0;right:0;background:#0b1220ed;border-top:1px solid var(--line);padding:10px;text-align:center;color:var(--muted);font-size:11px;backdrop-filter:blur(10px)}.service-cards{display:none}.service-card{background:#111d30;border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}.service-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-bottom:9px;border-bottom:1px solid var(--line)}.service-card h3{font-size:15px;margin:0 0 4px}.service-card p{margin:7px 0;line-height:1.45;overflow-wrap:anywhere}.service-card .service-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.service-card .service-actions button{flex:1 1 auto;min-width:72px;padding:9px 10px}.service-card .service-actions button.pickup-action{flex:1 1 100%;background:#15803d;border:1px solid #22c55e;color:#fff;padding:12px;font-size:14px}.service-card select{margin-top:8px}.service-card .costline{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-weight:650}.service-card .muted{font-size:12px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.topline h1{font-size:21px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:13px}.stat .value{font-size:20px}.service-table-desktop{display:none}.service-cards{display:block}.service-card .service-actions button{font-size:13px}.service-card .service-card-head{align-items:center}}
+
+.modal-backdrop{position:fixed;inset:0;background:#020617cc;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.modal-backdrop.show{display:flex}.pickup-modal{width:min(100%,560px);max-height:92vh;overflow:auto;background:#101a2b;border:1px solid #3a5274;border-radius:18px;padding:20px;box-shadow:0 20px 70px #0009}
+.pickup-modal h2{margin:0 0 6px;font-size:20px}.pickup-modal .hint{color:var(--muted);font-size:13px;margin:0 0 16px}
+.pickup-modal .formgrid{gap:12px}.pickup-modal label{font-size:13px}.pickup-modal input,.pickup-modal select,.pickup-modal textarea{padding:12px}
+.pickup-modal .modal-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.pickup-modal .modal-actions button{min-width:120px}
+@media(max-width:760px){.pickup-modal{padding:16px;border-radius:16px}.pickup-modal .modal-actions button{flex:1}}
+\n
+.modal-backdrop{position:fixed;inset:0;background:#020617cc;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.modal-backdrop.show{display:flex}.pickup-modal{width:min(100%,560px);max-height:92vh;overflow:auto;background:#101a2b;border:1px solid #3a5274;border-radius:18px;padding:20px;box-shadow:0 20px 70px #0009}
+.pickup-modal h2{margin:0 0 6px;font-size:20px}.pickup-modal .hint{color:var(--muted);font-size:13px;margin:0 0 16px}
+.pickup-modal .formgrid{gap:12px}.pickup-modal label{font-size:13px}.pickup-modal input,.pickup-modal select,.pickup-modal textarea{padding:12px}
+.pickup-modal .modal-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.pickup-modal .modal-actions button{min-width:120px}
+@media(max-width:760px){.pickup-modal{padding:16px;border-radius:16px}.pickup-modal .modal-actions button{flex:1}}
+\n@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.topline h1{font-size:21px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:13px}.stat .value{font-size:20px}.service-table-desktop{display:none}.service-cards{display:block}.service-card .service-actions button{font-size:13px}.service-card .service-card-head{align-items:center}}
 </style></head>
 <body>
 <header><div class="brand"><div class="logo"><img src="logo-service-drone.webp" alt="Logo Service Drone Kendari"></div><div><b>SERVICE DRONE KENDARI</b><small>Kasir & Manajemen Service</small></div></div><div class="small muted" id="today"></div></header>
@@ -69,7 +85,25 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
 <div class="grid"><div class="card stat"><div class="label">Total penjualan</div><div class="value" id="reportSales">Rp0</div></div><div class="card stat"><div class="label">Total transaksi</div><div class="value" id="reportCount">0</div></div><div class="card stat"><div class="label">Service selesai</div><div class="value" id="reportDone">0</div></div><div class="card stat"><div class="label">Nilai estimasi service</div><div class="value" id="reportEstimate">Rp0</div></div></div>
 <div class="section two"><div class="card"><h2>＋ Catat pengeluaran operasional</h2><form id="expenseForm" class="formgrid"><div class="full"><label>Keperluan</label><input name="description" required placeholder="Contoh: pembelian alat / ongkir"></div><div><label>Jumlah (Rp)</label><input name="amount" type="number" min="1" required></div><div><label>Kategori</label><select name="category"><option>Operasional</option><option>Sparepart</option><option>Transportasi</option><option>Lainnya</option></select></div><div class="full"><button type="submit">Simpan pengeluaran</button></div></form></div><div class="card"><h2>Rincian laba</h2><div class="itemline"><span>Margin penjualan</span><b id="grossProfit">Rp0</b></div><div class="itemline"><span>Pengeluaran</span><b id="expenseTotal">Rp0</b></div><div class="itemline"><span>Estimasi laba bersih</span><b id="netProfit">Rp0</b></div><p class="muted small">Margin dihitung dari harga jual dikurangi modal barang yang tercatat. Jasa/non-stok dianggap tanpa modal barang; masukkan biaya terkait sebagai pengeluaran.</p></div></div><div class="section card"><h2>Rekap transaksi</h2><div id="reportTable"></div><div class="actions" style="margin-top:12px"><button class="secondary" onclick="exportCSV()">Ekspor CSV transaksi</button><button class="secondary" onclick="exportExpenses()">Ekspor CSV pengeluaran</button><button class="secondary" onclick="window.print()">Cetak laporan</button></div><h2 style="margin-top:20px">Pengeluaran operasional</h2><div id="expenseTable"></div></div>
 </section>
-</main><div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • Data tersimpan lokal</div>
+</main>
+<div id="pickupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pickupTitle">
+ <div class="pickup-modal">
+  <h2 id="pickupTitle">📦 Konfirmasi Pengambilan Drone</h2>
+  <p class="hint" id="pickupServiceInfo">Pastikan unit telah selesai diperbaiki dan siap diserahkan.</p>
+  <form id="pickupForm" class="formgrid">
+   <input type="hidden" name="serviceId">
+   <div class="full"><label>Nama orang yang mengambil *</label><input name="pickupBy" required placeholder="Nama pemilik / wakil"></div>
+   <div><label>No. WhatsApp pengambil</label><input name="pickupPhone" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+   <div><label>Hubungan dengan pemilik</label><select name="pickupRelation"><option>Pemilik</option><option>Keluarga</option><option>Wakil yang ditunjuk</option><option>Lainnya</option></select></div>
+   <div><label>Jumlah pembayaran saat pengambilan (Rp)</label><input name="pickupPaid" type="number" min="0" value="0"></div>
+   <div><label>Metode pembayaran</label><select name="pickupMethod"><option>Tunai</option><option>Transfer</option><option>QRIS</option><option>Belum dibayar</option></select></div>
+   <div class="full"><label>Catatan serah terima (opsional)</label><textarea name="pickupNote" placeholder="Contoh: unit dan kelengkapan telah diperiksa bersama pemilik."></textarea></div>
+   <div class="full notice">Tanggal dan jam pengambilan akan dicatat otomatis saat tombol konfirmasi ditekan. Masa garansi jasa mulai dihitung dari waktu tersebut.</div>
+   <div class="full modal-actions"><button type="button" class="secondary" onclick="closePickupModal()">Batal</button><button type="submit" class="green">✓ Konfirmasi Pengambilan</button></div>
+  </form>
+ </div>
+</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • Data tersimpan lokal</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';});let servicePhotoData='',repairPhotoData='';
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -98,16 +132,28 @@ function confirmPickup(i){
  let s=db.services.find(x=>x.id===i);if(!s)return;
  if(s.pickupAt){alert('Pengambilan sudah tercatat pada '+new Date(s.pickupAt).toLocaleString('id-ID')+'.');return}
  if(s.status!=='Selesai'){alert('Drone hanya dapat dikonfirmasi diambil setelah status service Selesai. Ubah status service menjadi Selesai terlebih dahulu.');return}
- let who=prompt('Nama orang yang mengambil drone (pemilik / wakil):',s.customer||'');
- if(who===null)return;
- who=who.trim();if(!who){alert('Nama pengambil wajib diisi.');return}
- let relation=prompt('Hubungan dengan pemilik (Pemilik / Keluarga / Wakil lainnya):','Pemilik');
- if(relation===null)return;
- relation=relation.trim()||'Tidak disebutkan';
- let now=new Date();s.pickupAt=now.toISOString();s.pickupBy=who;s.pickupRelation=relation;s.status='Diambil';
- s.history ||= [];s.history.unshift({date:now.toLocaleString('id-ID'),status:'Diambil',note:'Drone diserahkan kepada '+who+' ('+relation+'). Garansi jasa mulai dihitung sejak tanggal pengambilan.'});
- save();alert('Pengambilan berhasil dicatat. Garansi jasa mulai berjalan sejak '+now.toLocaleString('id-ID')+'.');
+ const form=document.getElementById('pickupForm');
+ form.reset();form.elements.serviceId.value=s.id;
+ form.elements.pickupBy.value=s.customer||'';
+ form.elements.pickupPhone.value=s.phone||'';
+ form.elements.pickupPaid.value=Math.max(0,Number(s.estimate||0)-Number(s.dp||0));
+ document.getElementById('pickupServiceInfo').textContent='No. Service: '+s.id+' • '+s.customer+' • '+s.model;
+ document.getElementById('pickupModal').classList.add('show');
 }
+function closePickupModal(){document.getElementById('pickupModal').classList.remove('show')}
+document.getElementById('pickupModal').addEventListener('click',e=>{if(e.target.id==='pickupModal')closePickupModal()});
+document.getElementById('pickupForm').onsubmit=e=>{
+ e.preventDefault();let f=new FormData(e.target),s=db.services.find(x=>x.id===f.get('serviceId'));if(!s)return;
+ if(s.status!=='Selesai'){alert('Status service harus Selesai sebelum pengambilan dikonfirmasi.');closePickupModal();return}
+ if(s.pickupAt){alert('Pengambilan sudah pernah dicatat.');closePickupModal();return}
+ const who=String(f.get('pickupBy')||'').trim();if(!who){alert('Nama pengambil wajib diisi.');return}
+ const now=new Date(),relation=String(f.get('pickupRelation')||'Pemilik');
+ s.pickupAt=now.toISOString();s.pickupBy=who;s.pickupPhone=String(f.get('pickupPhone')||'').trim();
+ s.pickupRelation=relation;s.pickupPaid=Number(f.get('pickupPaid')||0);s.pickupMethod=String(f.get('pickupMethod')||'Tunai');
+ s.pickupNote=String(f.get('pickupNote')||'').trim();s.status='Diambil';
+ s.history ||= [];s.history.unshift({date:now.toLocaleString('id-ID'),status:'Diambil',note:'Drone diserahkan kepada '+who+' ('+relation+'). Pembayaran saat pengambilan: '+rupiah(s.pickupPaid)+' via '+s.pickupMethod+'. Garansi jasa mulai dihitung sejak tanggal pengambilan.'+(s.pickupNote?' Catatan: '+s.pickupNote:'')});
+ closePickupModal();save();alert('Pengambilan berhasil dicatat. Garansi jasa mulai berjalan sejak '+now.toLocaleString('id-ID')+'.');
+};
 function setStatus(i,v){
  let s=db.services.find(x=>x.id===i);if(!s)return;
  if(v==='Diambil'){if(s.status==='Diambil'&&s.pickupAt)return;confirmPickup(i);return}
@@ -146,7 +192,7 @@ function printService(i){
  <style id="pageSize">@page{size:A4;margin:0}</style><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp" alt="Logo Service Drone Kendari"><div class="brand"><h1>SERVICE DRONE KENDARI</h1><p>Kasir & Manajemen Service Drone</p><p>Nota penerimaan, pemeriksaan, dan pengerjaan drone</p></div></div>
  <div class="doc-title"><h2>BUKTI SERVICE DRONE</h2><span class="tag">${esc(s.status)}</span></div>
  <div class="meta"><p><b>No. Service</b><br>${esc(s.id)}<br><b>Tanggal masuk</b><br>${esc(s.date)}</p><p><b>Garansi jasa</b><br>${days?days+' hari':'Tanpa garansi'}<br><b>Status pengerjaan</b><br>${esc(s.status)}<br><b>Status garansi</b><br>${esc(warrantyState)}</p></div>
- ${s.pickupAt?`<div class="box"><h3>Konfirmasi pengambilan unit</h3><p><b>Tanggal & jam diambil:</b> ${esc(new Date(s.pickupAt).toLocaleString('id-ID'))}<br><b>Diambil oleh:</b> ${esc(s.pickupBy||s.customer)}<br><b>Hubungan:</b> ${esc(s.pickupRelation||'Pemilik')}</p></div>`:''}
+ ${s.pickupAt?`<div class="box"><h3>Konfirmasi pengambilan unit</h3><p><b>Tanggal & jam diambil:</b> ${esc(new Date(s.pickupAt).toLocaleString('id-ID'))}<br><b>Diambil oleh:</b> ${esc(s.pickupBy||s.customer)}<br><b>Hubungan:</b> ${esc(s.pickupRelation||'Pemilik')}<br><b>WhatsApp pengambil:</b> ${esc(s.pickupPhone||'-')}<br><b>Pembayaran saat pengambilan:</b> ${rupiah(s.pickupPaid||0)} (${esc(s.pickupMethod||'-')})${s.pickupNote?'<br><b>Catatan:</b> '+esc(s.pickupNote):''}</p></div>`:''}
  <div class="box"><h3>Data pelanggan & unit</h3><p><b>Nama pelanggan:</b> ${esc(s.customer)}<br><b>WhatsApp:</b> ${esc(s.phone||'-')}<br><b>Jenis drone:</b> ${esc(s.model)}<br><b>Nomor seri:</b> ${esc(s.serial||'-')}<br><b>Keluhan:</b> ${esc(s.problem)}</p></div>
  <div class="box"><h3>Diagnosa dan tindakan teknisi</h3><p>${esc(s.diagnosis||'Belum diisi')}</p></div>
  <div class="box"><h3>Rincian biaya</h3><table class="cost"><tr><td>Estimasi biaya</td><td>${rupiah(s.estimate)}</td></tr><tr><td>Jasa teknisi</td><td>${rupiah(s.labor)}</td></tr><tr><td>Sparepart</td><td>${rupiah(s.partsCost)}</td></tr><tr><td>DP diterima</td><td>${rupiah(s.dp)}</td></tr><tr><td class="grand">Sisa pembayaran dari estimasi</td><td class="grand">${rupiah(remaining)}</td></tr></table></div>
