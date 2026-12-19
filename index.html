@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SDK Kasir"><link rel="manifest" href="manifest.json">
-<title>Service Drone Kendari V9.6.1</title>
+<title>Service Drone Kendari V9.6.2 Laporan Bulanan</title>
 <style>
 :root{--bg:#080e19;--panel:#101a2b;--panel2:#162238;--line:#26364f;--txt:#edf4ff;--muted:#91a3bd;--blue:#3b82f6;--cyan:#22d3ee;--green:#22c55e;--red:#fb7185;--amber:#fbbf24}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#17335b 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -84,8 +84,34 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
 <div class="card"><h2>👥 Database pelanggan</h2><p class="muted small">Daftar pelanggan dibuat otomatis dari setiap registrasi service. Pilih pelanggan untuk melihat riwayat unit dan perbaikannya.</p><div id="customerTable"></div></div>
 </section>
 <section id="laporan" class="hidden">
+<div class="section card">
+ <h2>📊 Laporan Penghasilan Service Bulanan</h2>
+ <p class="muted small">Perhitungan khusus jasa service. Penerimaan dihitung dari DP dan pelunasan yang benar-benar dicatat. Modal sparepart diambil dari data biaya sparepart pada setiap service. Biaya teknisi dan operasional tidak dihitung.</p>
+ <div class="formgrid" style="max-width:340px;margin:12px 0"><div><label for="reportMonth">Pilih bulan laporan</label><input id="reportMonth" type="month"></div></div>
+ <div class="grid">
+  <div class="card stat"><div class="label">Total penerimaan service</div><div class="value" id="monthlyServiceIncome">Rp0</div></div>
+  <div class="card stat"><div class="label">Modal sparepart</div><div class="value" id="monthlyPartsCost">Rp0</div></div>
+  <div class="card stat"><div class="label">Penghasilan bersih</div><div class="value" id="monthlyNetIncome">Rp0</div></div>
+  <div class="card stat"><div class="label">Jumlah pekerjaan service</div><div class="value" id="monthlyServiceCount">0</div></div>
+ </div>
+ <div class="notice" style="margin-top:12px"><b>Rumus service:</b> Penerimaan service − modal sparepart yang digunakan = bersih service.</div>
+ <div style="margin-top:16px"><h3>Rincian penerimaan service</h3><div id="monthlyServiceTable"></div></div>
+ <hr style="margin:22px 0;border:0;border-top:1px solid var(--line,#dbe2ea)">
+ <h2>🛒 Penjualan Sparepart / Barang</h2>
+ <p class="muted small">Penjualan barang seperti remote drone, baterai, propeller, dan aksesoris. Tidak dihitung sebagai jasa service.</p>
+ <div class="grid">
+  <div class="card stat"><div class="label">Total penjualan barang</div><div class="value" id="monthlyProductSales">Rp0</div></div>
+  <div class="card stat"><div class="label">Modal barang terjual</div><div class="value" id="monthlyProductCost">Rp0</div></div>
+  <div class="card stat"><div class="label">Laba bersih penjualan</div><div class="value" id="monthlyProductNet">Rp0</div></div>
+ </div>
+ <div style="margin-top:16px"><h3>Rincian penjualan barang</h3><div id="monthlyProductTable"></div></div>
+ <hr style="margin:22px 0;border:0;border-top:1px solid var(--line,#dbe2ea)">
+ <h2>💰 Total Penghasilan Bersih Bulanan</h2>
+ <div class="grid"><div class="card stat"><div class="label">Bersih dari service</div><div class="value" id="monthlyServiceNet">Rp0</div></div><div class="card stat"><div class="label">Bersih dari penjualan</div><div class="value" id="monthlySalesNet">Rp0</div></div><div class="card stat"><div class="label">TOTAL PENGHASILAN BERSIH</div><div class="value" id="monthlyCombinedNet">Rp0</div></div></div>
+ <div class="notice" style="margin-top:12px"><b>Rumus akhir:</b> (Penerimaan service − modal sparepart service) + (penjualan barang − modal barang terjual). Tidak termasuk biaya teknisi dan operasional.</div>
+</div>
 <div class="grid"><div class="card stat"><div class="label">Total penjualan</div><div class="value" id="reportSales">Rp0</div></div><div class="card stat"><div class="label">Total transaksi</div><div class="value" id="reportCount">0</div></div><div class="card stat"><div class="label">Service selesai</div><div class="value" id="reportDone">0</div></div><div class="card stat"><div class="label">Nilai estimasi service</div><div class="value" id="reportEstimate">Rp0</div></div></div>
-<div class="section two"><div class="card"><h2>＋ Catat pengeluaran operasional</h2><form id="expenseForm" class="formgrid"><div class="full"><label>Keperluan</label><input name="description" required placeholder="Contoh: pembelian alat / ongkir"></div><div><label>Jumlah (Rp)</label><input name="amount" type="number" min="1" required></div><div><label>Kategori</label><select name="category"><option>Operasional</option><option>Sparepart</option><option>Transportasi</option><option>Lainnya</option></select></div><div class="full"><button type="submit">Simpan pengeluaran</button></div></form></div><div class="card"><h2>Rincian laba</h2><div class="itemline"><span>Margin penjualan</span><b id="grossProfit">Rp0</b></div><div class="itemline"><span>Pengeluaran</span><b id="expenseTotal">Rp0</b></div><div class="itemline"><span>Estimasi laba bersih</span><b id="netProfit">Rp0</b></div><p class="muted small">Margin dihitung dari harga jual dikurangi modal barang yang tercatat. Jasa/non-stok dianggap tanpa modal barang; masukkan biaya terkait sebagai pengeluaran.</p></div></div><div class="section card"><h2>Rekap transaksi</h2><div id="reportTable"></div><div class="actions" style="margin-top:12px"><button class="secondary" onclick="exportCSV()">Ekspor CSV transaksi</button><button class="secondary" onclick="exportExpenses()">Ekspor CSV pengeluaran</button><button class="secondary" onclick="window.print()">Cetak laporan</button></div><h2 style="margin-top:20px">Pengeluaran operasional</h2><div id="expenseTable"></div></div>
+<div class="section card"><h2>Catatan pengeluaran lain (tidak masuk perhitungan penghasilan bersih)</h2><form id="expenseForm" class="formgrid"><div class="full"><label>Keperluan</label><input name="description" required placeholder="Catatan pengeluaran"></div><div><label>Jumlah (Rp)</label><input name="amount" type="number" min="1" required></div><div><label>Kategori</label><select name="category"><option>Operasional</option><option>Sparepart</option><option>Transportasi</option><option>Lainnya</option></select></div><div class="full"><button type="submit">Simpan catatan pengeluaran</button></div></form><p class="muted small">Catatan ini tetap tersedia untuk arsip, tetapi tidak mengurangi penghasilan bersih service maupun penjualan barang.</p></div><div class="section card"><h2>Rekap transaksi</h2><div id="reportTable"></div><div class="actions" style="margin-top:12px"><button class="secondary" onclick="exportCSV()">Ekspor CSV transaksi</button><button class="secondary" onclick="exportExpenses()">Ekspor CSV pengeluaran</button><button class="secondary" onclick="window.print()">Cetak laporan</button></div><h2 style="margin-top:20px">Pengeluaran operasional</h2><div id="expenseTable"></div></div>
 </section>
 </main>
 <div id="pickupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pickupTitle">
@@ -115,6 +141,7 @@ const canPickup=s=>String(s.status||'').trim()==='Selesai'&&!s.pickupAt;
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
 const id=prefix=>prefix+'-'+Date.now().toString().slice(-8);const date=()=>new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
 document.getElementById('today').textContent=new Date().toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const reportMonthInput=document.getElementById('reportMonth');reportMonthInput.value=new Date().toISOString().slice(0,7);reportMonthInput.addEventListener('change',render);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 function showPage(p){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('pageTitle').textContent={dashboard:'Dashboard',service:'Manajemen Service',kasir:'Kasir Penjualan',stok:'Persediaan Barang',pelanggan:'Database Pelanggan',laporan:'Laporan Usaha'}[p];render()}
 document.getElementById('servicePhoto').onchange=e=>{let file=e.target.files[0];if(!file){servicePhotoData='';return}let reader=new FileReader();reader.onload=ev=>{let img=new Image();img.onload=()=>{let c=document.createElement('canvas'),scale=Math.min(1,900/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);servicePhotoData=c.toDataURL('image/jpeg',.68);document.getElementById('photoPreview').textContent='Foto siap disimpan ('+Math.round(servicePhotoData.length/1024)+' KB)'};img.src=ev.target.result};reader.readAsDataURL(file)};
@@ -123,7 +150,7 @@ document.getElementById('expenseForm').onsubmit=e=>{e.preventDefault();let f=new
 document.getElementById('serviceForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.services.unshift({id:id('SRV'),date:date(),customer:f.get('customer'),phone:f.get('phone'),model:f.get('model'),serial:f.get('serial'),problem:f.get('problem'),diagnosis:f.get('diagnosis'),warrantyDays:+f.get('warrantyDays'),estimate:+f.get('estimate'),dp:+f.get('dp'),labor:+f.get('labor'),partsCost:+f.get('partsCost'),status:'Diterima',photo:servicePhotoData,repairPhoto:repairPhotoData,history:[{date:date(),status:'Diterima',note:'Unit diterima dari pelanggan.'}]});let existing=db.customers.find(c=>c.phone&&c.phone===f.get('phone'));if(!existing)db.customers.push({id:id('CUS'),name:f.get('customer'),phone:f.get('phone'),firstSeen:date()});else existing.name=f.get('customer');servicePhotoData='';repairPhotoData='';document.getElementById('photoPreview').textContent='';document.getElementById('repairPhotoPreview').textContent='';e.target.reset();save();alert('Data service berhasil disimpan.')};
 document.getElementById('stockForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.stock.push({id:id('BRG'),name:f.get('name'),category:f.get('category'),qty:+f.get('qty'),cost:+f.get('cost'),price:+f.get('price')});e.target.reset();save();alert('Barang berhasil ditambahkan.')};
 document.getElementById('saleProduct').onchange=e=>{let x=db.stock.find(x=>x.id===e.target.value);document.getElementById('salePrice').value=x?x.price:0};
-document.getElementById('saleForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),pid=f.get('product'),item=db.stock.find(x=>x.id===pid),qty=+f.get('qty'),price=+f.get('price');if(item&&item.qty<qty){alert('Stok tidak mencukupi. Stok tersedia: '+item.qty);return}if(item)item.qty-=qty;db.sales.unshift({id:id('TRX'),date:date(),customer:f.get('customer')||'Umum',item:item?item.name:'Jasa service',qty,price,total:qty*price,cost:item?item.cost:0,method:f.get('method'),note:f.get('note')});e.target.reset();document.getElementById('salePrice').value=0;save();alert('Transaksi berhasil disimpan.')};
+document.getElementById('saleForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),pid=f.get('product'),item=db.stock.find(x=>x.id===pid),qty=+f.get('qty'),price=+f.get('price');if(item&&item.qty<qty){alert('Stok tidak mencukupi. Stok tersedia: '+item.qty);return}if(item)item.qty-=qty;db.sales.unshift({id:id('TRX'),date:date(),customer:f.get('customer')||'Umum',item:item?item.name:'Jasa service',productId:item?item.id:'',qty,price,total:qty*price,cost:item?item.cost:0,method:f.get('method'),note:f.get('note')});e.target.reset();document.getElementById('salePrice').value=0;save();alert('Transaksi berhasil disimpan.')};
 function serviceRows(){
  if(!db.services.length)return '<div class="empty">Belum ada data service.</div>';
  const statusOptions=['Diterima','Diagnosa','Menunggu Persetujuan','Pengerjaan','Selesai','Diambil'];
@@ -219,7 +246,46 @@ function sendWA(i){sendStatusWA(i)}
 function exportExpenses(){let rows=[['ID','Tanggal','Keperluan','Kategori','Jumlah'],...db.expenses.map(x=>[x.id,x.date,x.description,x.category,x.amount])];let csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='pengeluaran-service-drone.csv';a.click()}function del(k,i){if(confirm('Hapus data ini?')){db[k]=db[k].filter(x=>x.id!==i);save()}}function addQty(i){let n=prompt('Jumlah stok masuk:');if(n!==null&&Number(n)>0){db.stock.find(x=>x.id===i).qty+=Number(n);save()}}
 
 function customerRows(){let grouped=new Map();db.services.forEach(s=>{let k=(s.phone||s.customer||'').toLowerCase();if(!grouped.has(k))grouped.set(k,{name:s.customer,phone:s.phone,services:[]});grouped.get(k).services.push(s)});let rows=[...grouped.values()];if(!rows.length)return '<div class="empty">Belum ada pelanggan. Data akan tercatat otomatis saat registrasi service.</div>';return '<div class="tablewrap"><table><thead><tr><th>Pelanggan</th><th>WhatsApp</th><th>Jumlah service</th><th>Riwayat unit</th></tr></thead><tbody>'+rows.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone||'-')}</td><td>${c.services.length}</td><td>${c.services.map(x=>esc(x.model)+' ('+esc(x.date)+')').join('<br>')}</td></tr>`).join('')+'</tbody></table></div>'}
-function render(){let income=db.sales.reduce((a,s)=>a+s.total,0),active=db.services.filter(s=>!['Selesai','Diambil'].includes(s.status)).length;document.getElementById('statIncome').textContent=rupiah(income);document.getElementById('statService').textContent=active;document.getElementById('statSales').textContent=db.sales.length;document.getElementById('statStock').textContent=db.stock.length;document.getElementById('recentServices').innerHTML=db.services.slice(0,5).map(s=>`<div class="itemline"><span>${esc(s.customer)} • ${esc(s.model)}</span><span class="pill ${s.status==='Selesai'?'done':'wait'}">${esc(s.status)}</span></div>`).join('')||'<div class="empty">Belum ada service masuk.</div>';document.getElementById('serviceTable').innerHTML=serviceRows();document.getElementById('saleTable').innerHTML=saleRows();document.getElementById('stockTable').innerHTML=stockRows();document.getElementById('customerTable').innerHTML=customerRows();document.getElementById('saleProduct').innerHTML='<option value="">Jasa / item non-stok</option>'+db.stock.map(s=>`<option value="${s.id}">${esc(s.name)} (stok ${s.qty})</option>`).join('');document.getElementById('reportSales').textContent=rupiah(income);document.getElementById('reportCount').textContent=db.sales.length;document.getElementById('reportDone').textContent=db.services.filter(s=>['Selesai','Diambil'].includes(s.status)).length;document.getElementById('reportEstimate').textContent=rupiah(db.services.reduce((a,s)=>a+s.estimate,0));let gross=db.sales.reduce((a,s)=>a+s.total-(s.cost||0)*s.qty,0),expenses=db.expenses.reduce((a,x)=>a+x.amount,0);document.getElementById('grossProfit').textContent=rupiah(gross);document.getElementById('expenseTotal').textContent=rupiah(expenses);document.getElementById('netProfit').textContent=rupiah(gross-expenses);document.getElementById('reportTable').innerHTML=saleRows();document.getElementById('expenseTable').innerHTML=db.expenses.length?'<div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Keperluan</th><th>Kategori</th><th>Jumlah</th><th>Aksi</th></tr></thead><tbody>'+db.expenses.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.description)}</td><td>${esc(x.category)}</td><td>${rupiah(x.amount)}</td><td><button class="danger" onclick="del('expenses','${x.id}')">×</button></td></tr>`).join('')+'</tbody></table></div>':'<div class="empty">Belum ada pengeluaran.</div>'}
+function reportMonthKey(value){
+ const raw=String(value||'');
+ if(/^\d{4}-\d{2}/.test(raw))return raw.slice(0,7);
+ const m=raw.match(/(\d{1,2})\s+([A-Za-zÀ-ÿ.]+)\s+(\d{4})/);
+ if(!m)return '';
+ const months={jan:'01',feb:'02',mar:'03',apr:'04',mei:'05',may:'05',jun:'06',jul:'07',agu:'08',ags:'08',aug:'08',sep:'09',okt:'10',oct:'10',nov:'11',des:'12',dec:'12'};
+ const key=m[2].toLowerCase().replace(/\./g,'').slice(0,3);
+ return months[key]?m[3]+'-'+months[key]:'';
+}
+function renderMonthlyServiceReport(){
+ const month=reportMonthInput.value||new Date().toISOString().slice(0,7);
+ const services=db.services.filter(s=>reportMonthKey(s.date)===month);
+ let received=0,parts=0,dpTotal=0,pickupTotal=0;
+ services.forEach(s=>{const dp=Number(s.dp||0);dpTotal+=dp;parts+=Number(s.partsCost||0);received+=dp;if(s.pickupAt&&reportMonthKey(s.pickupAt)===month){const paid=Number(s.pickupPaid||0);pickupTotal+=paid;received+=paid}});
+ // Pelunasan dihitung pada bulan pembayaran/pengambilan, meskipun service masuk bulan sebelumnya.
+ const pickupOnly=db.services.filter(s=>s.pickupAt&&reportMonthKey(s.pickupAt)===month&&!services.includes(s));
+ pickupOnly.forEach(s=>{const paid=Number(s.pickupPaid||0);pickupTotal+=paid;received+=paid});
+ const serviceNet=received-parts;
+ document.getElementById('monthlyServiceIncome').textContent=rupiah(received);
+ document.getElementById('monthlyPartsCost').textContent=rupiah(parts);
+ document.getElementById('monthlyNetIncome').textContent=rupiah(serviceNet);
+ document.getElementById('monthlyServiceCount').textContent=services.length;
+ const serviceRowsForMonth=[];
+ services.forEach(s=>{const dp=Number(s.dp||0),paid=s.pickupAt&&reportMonthKey(s.pickupAt)===month?Number(s.pickupPaid||0):0;serviceRowsForMonth.push(`<tr><td>${esc(s.id)}</td><td>${esc(s.customer)}</td><td>${esc(s.date)}</td><td>${rupiah(dp)}</td><td>${rupiah(paid)}</td><td>${rupiah(Number(s.partsCost||0))}</td><td>${rupiah(dp+paid)}</td></tr>`)});
+ pickupOnly.forEach(s=>serviceRowsForMonth.push(`<tr><td>${esc(s.id)}</td><td>${esc(s.customer)}</td><td>${esc(s.date)}</td><td>${rupiah(0)}</td><td>${rupiah(s.pickupPaid||0)}</td><td>${rupiah(0)}</td><td>${rupiah(s.pickupPaid||0)}</td></tr>`));
+ const serviceTotalRow=`<tr><th colspan="3">TOTAL</th><th>${rupiah(dpTotal)}</th><th>${rupiah(pickupTotal)}</th><th>${rupiah(parts)}</th><th>${rupiah(received)}</th></tr>`;
+ document.getElementById('monthlyServiceTable').innerHTML=serviceRowsForMonth.length?'<div class="tablewrap"><table><thead><tr><th>No. Service</th><th>Pelanggan</th><th>Tanggal masuk</th><th>DP diterima</th><th>Pelunasan bulan ini</th><th>Modal sparepart service</th><th>Penerimaan bulan ini*</th></tr></thead><tbody>'+serviceRowsForMonth.join('')+serviceTotalRow+'</tbody></table></div><p class="muted small">*DP dihitung pada bulan pendaftaran service; pelunasan dihitung pada bulan pengambilan. Modal sparepart service dihitung berdasarkan bulan pendaftaran service.</p>':'<div class="empty">Belum ada service atau penerimaan pada bulan ini.</div>';
+ const sales=db.sales.filter(x=>reportMonthKey(x.date)===month&&(x.productId||x.item!=='Jasa service'));
+ const salesRevenue=sales.reduce((a,x)=>a+Number(x.total||0),0);
+ const salesCost=sales.reduce((a,x)=>a+Number(x.cost||0)*Number(x.qty||0),0);
+ const salesNet=salesRevenue-salesCost;
+ document.getElementById('monthlyProductSales').textContent=rupiah(salesRevenue);
+ document.getElementById('monthlyProductCost').textContent=rupiah(salesCost);
+ document.getElementById('monthlyProductNet').textContent=rupiah(salesNet);
+ document.getElementById('monthlyServiceNet').textContent=rupiah(serviceNet);
+ document.getElementById('monthlySalesNet').textContent=rupiah(salesNet);
+ document.getElementById('monthlyCombinedNet').textContent=rupiah(serviceNet+salesNet);
+ document.getElementById('monthlyProductTable').innerHTML=sales.length?'<div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Barang</th><th>Jumlah</th><th>Harga jual</th><th>Total penjualan</th><th>Modal/unit</th><th>Total modal</th><th>Laba</th></tr></thead><tbody>'+sales.map(x=>{const q=Number(x.qty||0),rev=Number(x.total||0),cost=Number(x.cost||0)*q;return `<tr><td>${esc(x.date)}</td><td>${esc(x.item)}</td><td>${q}</td><td>${rupiah(x.price||0)}</td><td>${rupiah(rev)}</td><td>${rupiah(x.cost||0)}</td><td>${rupiah(cost)}</td><td>${rupiah(rev-cost)}</td></tr>`}).join('')+`<tr><th colspan="4">TOTAL</th><th>${rupiah(salesRevenue)}</th><th></th><th>${rupiah(salesCost)}</th><th>${rupiah(salesNet)}</th></tr></tbody></table></div>`:'<div class="empty">Belum ada penjualan barang pada bulan ini.</div>';
+}
+function render(){renderMonthlyServiceReport();let income=db.sales.reduce((a,s)=>a+s.total,0),active=db.services.filter(s=>!['Selesai','Diambil'].includes(s.status)).length;document.getElementById('statIncome').textContent=rupiah(income);document.getElementById('statService').textContent=active;document.getElementById('statSales').textContent=db.sales.length;document.getElementById('statStock').textContent=db.stock.length;document.getElementById('recentServices').innerHTML=db.services.slice(0,5).map(s=>`<div class="itemline"><span>${esc(s.customer)} • ${esc(s.model)}</span><span class="pill ${s.status==='Selesai'?'done':'wait'}">${esc(s.status)}</span></div>`).join('')||'<div class="empty">Belum ada service masuk.</div>';document.getElementById('serviceTable').innerHTML=serviceRows();document.getElementById('saleTable').innerHTML=saleRows();document.getElementById('stockTable').innerHTML=stockRows();document.getElementById('customerTable').innerHTML=customerRows();document.getElementById('saleProduct').innerHTML='<option value="">Jasa / item non-stok</option>'+db.stock.map(s=>`<option value="${s.id}">${esc(s.name)} (stok ${s.qty})</option>`).join('');document.getElementById('reportSales').textContent=rupiah(income);document.getElementById('reportCount').textContent=db.sales.length;document.getElementById('reportDone').textContent=db.services.filter(s=>['Selesai','Diambil'].includes(s.status)).length;document.getElementById('reportEstimate').textContent=rupiah(db.services.reduce((a,s)=>a+s.estimate,0));let gross=db.sales.reduce((a,s)=>a+s.total-(s.cost||0)*s.qty,0),expenses=db.expenses.reduce((a,x)=>a+x.amount,0);document.getElementById('grossProfit').textContent=rupiah(gross);document.getElementById('expenseTotal').textContent=rupiah(expenses);document.getElementById('netProfit').textContent=rupiah(gross-expenses);document.getElementById('reportTable').innerHTML=saleRows();document.getElementById('expenseTable').innerHTML=db.expenses.length?'<div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Keperluan</th><th>Kategori</th><th>Jumlah</th><th>Aksi</th></tr></thead><tbody>'+db.expenses.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.description)}</td><td>${esc(x.category)}</td><td>${rupiah(x.amount)}</td><td><button class="danger" onclick="del('expenses','${x.id}')">×</button></td></tr>`).join('')+'</tbody></table></div>':'<div class="empty">Belum ada pengeluaran.</div>'}
 function printService(i){
  let s=db.services.find(x=>x.id===i);if(!s)return;
  const days=s.warrantyDays===undefined?7:Number(s.warrantyDays||0);
@@ -240,7 +306,7 @@ function printService(i){
  body.compact .sheet{width:80mm;min-height:0;margin:10px auto;padding:7mm;border-top-width:5px}body.compact .head{gap:8px;padding-bottom:8px}body.compact .logo{width:48px;height:48px}body.compact .brand h1{font-size:14px}body.compact .brand p{font-size:9px}body.compact .brand .contact{font-size:8px}body.compact .doc-title h2{font-size:14px}body.compact .meta{grid-template-columns:1fr;font-size:10px}body.compact .box{padding:8px;margin-top:8px}body.compact .box h3{font-size:10px}body.compact .box p,body.compact td{font-size:10px}body.compact .qr{width:70px;height:70px}body.compact .sign{margin-top:35px;font-size:10px}
  @media print{body{background:white}.toolbar{display:none}.sheet{margin:0 auto;box-shadow:none}body.compact .sheet{width:80mm;padding:5mm}@page{size:A4;margin:0}}
  @media(max-width:850px){.sheet{width:100%;min-height:0;margin:0;padding:18px}.head{gap:10px}.logo{width:60px;height:60px}.brand h1{font-size:17px}}
- </style></head><body><div class="toolbar"><button onclick="makeNotaPDF()">⬇ Buat / Bagikan PDF</button><button class="secondary" onclick="window.print()">Cetak</button><button class="secondary" onclick="setFormat('a4')">Nota A4</button><button class="secondary" onclick="setFormat('compact')">Nota Ringkas 80 mm</button></div>
+ </style></head><body><div class="toolbar"><button onclick="window.print()">⬇ Simpan PDF / Cetak</button><button class="secondary" onclick="setFormat('a4')">Nota A4</button><button class="secondary" onclick="setFormat('compact')">Nota Ringkas 80 mm</button></div>
  <style id="pageSize">@page{size:A4;margin:0}</style><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp" alt="Logo Service Drone Kendari"><div class="brand"><h1>SERVICE DRONE KENDARI</h1><p>Kasir & Manajemen Service Drone</p><p class="contact">BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara</p><p class="contact">WhatsApp: 0811-4091-1550</p><p>Nota penerimaan, pemeriksaan, dan pengerjaan drone</p></div></div>
  <div class="doc-title"><h2>BUKTI SERVICE DRONE</h2><span class="tag">${esc(s.status)}</span></div>
  <div class="meta"><p><b>No. Service</b><br>${esc(s.id)}<br><b>Tanggal masuk</b><br>${esc(s.date)}</p><p><b>Garansi jasa</b><br>${days?days+' hari':'Tanpa garansi'}<br><b>Status pengerjaan</b><br>${esc(s.status)}<br><b>Status garansi</b><br>${esc(warrantyState)}</p></div>
@@ -252,37 +318,7 @@ function printService(i){
  ${s.photo||s.repairPhoto?'<div class="box"><h3>Dokumentasi kondisi unit</h3><div class="photos">'+(s.photo?'<div class="photo-wrap"><p><b>Kondisi saat diterima</b></p><img class="photo" src="'+s.photo+'"></div>':'')+(s.repairPhoto?'<div class="photo-wrap"><p><b>Hasil setelah perbaikan</b></p><img class="photo" src="'+s.repairPhoto+'"></div>':'')+'</div></div>':''}
  <div class="box history"><h3>Riwayat pengerjaan</h3>${(s.history||[]).map(h=>'<p>'+esc(h.date)+' — <b>'+esc(h.status)+'</b><br>'+esc(h.note)+'</p>').join('')||'<p>Belum ada riwayat.</p>'}</div>
  <div class="box"><div class="qrrow"><img class="qr" src="${qrUrl}" alt="QR detail service"><p><b>Identitas nota</b><br>Scan QR untuk membaca identitas service ini.<br><span style="color:#64748b;font-size:10px">QR dibuat melalui layanan daring; perlu internet saat memuat QR.</span></p></div></div>
- <p style="margin-top:18px">Terima kasih telah mempercayakan perangkat Anda kepada Service Drone Kendari.</p><div class="sign"><div>Pelanggan</div><div>Teknisi / Service Drone Kendari</div></div><div class="foot"><b>SERVICE DRONE KENDARI</b><br>BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara<br>WhatsApp: 0811-4091-1550 • Simpan nota ini sebagai bukti penerimaan dan pengerjaan service.</div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script><script>
-async function makeNotaPDF(){
- const button=document.querySelector(".toolbar button");
- const oldText=button.textContent;
- button.disabled=true;button.textContent="Menyiapkan PDF...";
- try{
-  if(typeof html2pdf!=="function") throw new Error("Library PDF belum termuat. Pastikan internet aktif lalu coba lagi.");
-  const sheet=document.querySelector(".sheet");
-  const compact=document.body.classList.contains("compact");
-  const serviceNo=document.querySelector(".meta p").innerText.split("\n")[1].trim();
-  const fileName="Nota-Service-"+serviceNo+".pdf";
-  const options={margin:compact?3:8,filename:fileName,image:{type:"jpeg",quality:0.96},html2canvas:{scale:1.5,useCORS:true,backgroundColor:"#ffffff",logging:false},jsPDF:{unit:"mm",format:compact?[80,297]:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"]}};
-  const blob=await html2pdf().set(options).from(sheet).outputPdf("blob");
-  const file=new File([blob],fileName,{type:"application/pdf"});
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-   await navigator.share({files:[file],title:"Nota Service Drone Kendari",text:"Nota Service Drone Kendari"});
-  }else{
-   const url=URL.createObjectURL(blob);
-   const link=document.createElement("a");link.href=url;link.download=fileName;document.body.appendChild(link);link.click();link.remove();
-   setTimeout(function(){URL.revokeObjectURL(url);},60000);
-   alert("PDF dibuat. Jika unduhan tidak muncul, gunakan tombol Cetak lalu pilih Simpan ke File.");
-  }
- }catch(error){
-  if(error&&error.name==="AbortError") return;
-  alert("PDF belum berhasil dibuat: "+(error&&error.message?error.message:"Kesalahan tidak diketahui")+". Silakan coba Cetak sebagai alternatif.");
- }finally{
-  button.disabled=false;button.textContent=oldText;
- }
-}
-function setFormat(mode){document.body.classList.toggle("compact",mode==="compact");document.getElementById("pageSize").textContent=mode==="compact"?"@page{size:80mm auto;margin:0}":"@page{size:A4;margin:0}"}
-<\/script></body></html>`;
+ <p style="margin-top:18px">Terima kasih telah mempercayakan perangkat Anda kepada Service Drone Kendari.</p><div class="sign"><div>Pelanggan</div><div>Teknisi / Service Drone Kendari</div></div><div class="foot"><b>SERVICE DRONE KENDARI</b><br>BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara<br>WhatsApp: 0811-4091-1550 • Simpan nota ini sebagai bukti penerimaan dan pengerjaan service.</div></main><script>function setFormat(mode){document.body.classList.toggle("compact",mode==="compact");document.getElementById("pageSize").textContent=mode==="compact"?"@page{size:80mm auto;margin:0}":"@page{size:A4;margin:0}"}<\/script></body></html>`;
  let wv=window.open('','_blank');if(!wv){alert('Popup diblokir. Izinkan pop-up untuk aplikasi ini, lalu tekan Nota kembali.');return}wv.document.open();wv.document.write(html);wv.document.close();
 }
 function sendPickupWA(i){
