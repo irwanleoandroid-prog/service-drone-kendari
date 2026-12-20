@@ -2,10 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Nota Service KDI"><link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<title>Nota Service KDI</title>
+<meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SDK Kasir"><link rel="manifest" href="manifest.json">
+<title>Service Drone Kendari V9.6.3</title>
 <style>
 :root{--bg:#080e19;--panel:#101a2b;--panel2:#162238;--line:#26364f;--txt:#edf4ff;--muted:#91a3bd;--blue:#3b82f6;--cyan:#22d3ee;--green:#22c55e;--red:#fb7185;--amber:#fbbf24}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#17335b 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -197,6 +195,21 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
 <div class="section notice">Mode offline: transaksi dan data disimpan di perangkat ini. Tidak perlu internet setelah aplikasi dipasang. Buat backup manual secara berkala dan simpan file di Files/iCloud Drive atau media lain.</div><div class="section two"><div class="card"><h2>⚡ Akses cepat</h2><div class="actions"><button onclick="showPage('service')">＋ Buat service</button><button class="secondary" onclick="showPage('kasir')">＋ Transaksi kasir</button><button class="secondary" onclick="showPage('stok')">＋ Tambah stok</button></div></div><div class="card"><h2>📌 Catatan penggunaan</h2><div class="muted small">Data tersimpan di browser/perangkat ini. Gunakan tombol Backup secara berkala agar data aman saat berganti perangkat atau membersihkan data browser.</div></div></div>
 <div class="section card"><h2>Service terbaru</h2><div id="recentServices"></div></div>
 </section>
+
+<div class="section card yearend-card">
+  <h2>📚 Tutup Buku 2026 & Mulai 2027</h2>
+  <p class="muted">Arsipkan seluruh data lama terlebih dahulu. Setelah arsip tersimpan, pembukuan transaksi dapat dimulai dari nol tanpa menghapus stok, daftar pelanggan, pengaturan, atau service yang belum diambil.</p>
+  <div class="notice" style="margin:12px 0">
+    <strong>Yang akan diarsipkan:</strong> seluruh service, transaksi kasir, stok, pelanggan, dan pengeluaran saat ini.<br>
+    <strong>Yang tetap dibawa ke 2027:</strong> stok beserta jumlahnya, daftar pelanggan, pengaturan aplikasi, serta service yang belum berstatus Diambil.
+  </div>
+  <div class="actions">
+    <button class="secondary" type="button" onclick="downloadYearEndArchive()">⬇ 1. Unduh Arsip Lengkap 2026</button>
+    <button class="green" type="button" id="start2027Btn" onclick="startNewBook2027()" disabled>✓ 2. Mulai Pembukuan 2027</button>
+  </div>
+  <p id="yearEndStatus" class="muted small">Fitur pengosongan pembukuan hanya aktif mulai 1 Januari 2027. Unduh dan simpan arsip sebelum melanjutkan.</p>
+</div>
+
 <section id="service" class="hidden">
 <div class="two"><div class="card"><h2>＋ Registrasi service drone</h2><form id="serviceForm" class="formgrid">
 <div><label>Nama pelanggan *</label><input name="customer" required placeholder="Nama pelanggan"></div><div><label>No. WhatsApp</label><input name="phone" placeholder="08xxxxxxxxxx"></div>
@@ -275,7 +288,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.8 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.4.0 Tutup Buku 2026</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';});let servicePhotoData='',repairPhotoData='',pickupPhotoData='',pickupCustomerPhotoData='',pickupByPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -639,6 +652,71 @@ function printHandover(i){
 </style></head><body><div class="toolbar"><button onclick="window.print()">Cetak / Simpan PDF</button><button onclick="window.close()">Tutup</button></div><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp"><div><h1>SERVICE DRONE KENDARI</h1><p>Kasir & Manajemen Service Drone</p><p>Bukti penyerahan unit kepada pemilik / wakil</p></div></div><h2 class="title">BUKTI SERAH TERIMA DRONE</h2><div class="box"><h3>Identitas service</h3><p><b>No. Service:</b> ${esc(s.id)}<br><b>Tanggal masuk:</b> ${esc(s.date)}<br><b>Pelanggan:</b> ${esc(s.customer)}<br><b>Drone:</b> ${esc(s.model)}<br><b>Nomor seri:</b> ${esc(s.serial||'-')}</p></div><div class="box"><h3>Data pengambilan</h3><p><b>Tanggal & jam:</b> ${fmt(start)}<br><b>Nama pengambil:</b> ${esc(s.pickupBy||s.customer)}<br><b>Hubungan dengan pemilik:</b> ${esc(s.pickupRelation||'Pemilik')}<br><b>WhatsApp pengambil:</b> ${esc(s.pickupPhone||'-')}<br><b>Pembayaran saat pengambilan:</b> ${rupiah(s.pickupPaid||0)}<br><b>Metode pembayaran:</b> ${esc(s.pickupMethod||'-')}<br><b>Catatan:</b> ${esc(s.pickupNote||'-')}</p></div><div class="box"><h3>Garansi jasa</h3><p><b>Masa garansi:</b> ${days?days+' hari':'Tanpa garansi'}<br><b>Mulai:</b> ${days?fmt(start):'-'}<br><b>Berakhir:</b> ${days?fmt(end):'-'}</p><p>Garansi berlaku untuk pekerjaan jasa yang tercantum pada nota. Tidak mencakup kerusakan baru, benturan, terkena air, kesalahan penggunaan, atau kerusakan di luar pekerjaan yang dilakukan.</p></div>${s.pickupPhoto?`<div class="box"><h3>Foto unit saat diserahkan</h3><img class="photo" src="${s.pickupPhoto}"></div>`:''}${s.showPickupCustomerPhoto&&s.pickupCustomerPhoto?`<div class="box"><h3>Foto pelanggan</h3><img class="photo" src="${s.pickupCustomerPhoto}"></div>`:''}${s.showPickupByPhoto&&s.pickupByPhoto?`<div class="box"><h3>Foto pengambil</h3><img class="photo" src="${s.pickupByPhoto}"></div>`:''}<div class="box"><h3>Pernyataan serah terima</h3><p>Unit drone beserta kondisi dan kelengkapannya telah diserahkan kepada pihak yang tercantum di atas. Pengambil menyatakan telah menerima unit dan memahami ketentuan garansi jasa.</p></div><div class="signs"><div>${s.pickupSignature?`<img src="${s.pickupSignature}" alt="Tanda tangan digital">`:''}<div class="line"><b>${esc(s.pickupBy||s.customer)}</b><br>Pengambil / Penerima</div></div><div style="padding-top:95px"><div class="line"><b>Service Drone Kendari</b><br>Penyerah / Teknisi</div></div></div><div class="foot">Dokumen ini dibuat dari catatan digital Service Drone Kendari • ${fmt(new Date())}</div></main></body></html>`;
  const w=window.open('','_blank');if(!w){alert('Popup diblokir. Izinkan pop-up, lalu tekan Bukti Serah Terima kembali.');return}w.document.open();w.document.write(html);w.document.close();
 }
+
+let yearEndArchiveDownloaded=false;
+function downloadYearEndArchive(){
+  const now=new Date();
+  if(now.getFullYear()!==2027){
+    alert('Fitur tutup buku 2026 hanya dapat dijalankan pada tahun 2027. Untuk backup rutin, gunakan tombol Backup biasa.');
+    return;
+  }
+  const archive={
+    app:'Nota Service KDI',
+    archive_type:'TUTUP_BUKU_TAHUNAN',
+    closed_year:2026,
+    created_at:now.toISOString(),
+    note:'Arsip lengkap sebelum memulai pembukuan 2027. Simpan file ini dengan aman.',
+    data:JSON.parse(JSON.stringify(db))
+  };
+  const blob=new Blob([JSON.stringify(archive,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='ARSIP-LENGKAP-NOTA-SERVICE-KDI-2026-'+now.toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  yearEndArchiveDownloaded=true;
+  const btn=document.getElementById('start2027Btn');
+  if(btn)btn.disabled=false;
+  const status=document.getElementById('yearEndStatus');
+  if(status)status.textContent='Unduhan arsip sudah dimulai. Pastikan file JSON benar-benar tersimpan di Files/iCloud Drive atau komputer sebelum menekan tombol Mulai Pembukuan 2027.';
+  alert('Arsip 2026 sudah disiapkan untuk diunduh. Periksa folder Unduhan/Files dan pastikan file JSON tersimpan dengan baik. Setelah itu, tekan tombol Mulai Pembukuan 2027.');
+}
+function startNewBook2027(){
+  const now=new Date();
+  if(now.getFullYear()!==2027){
+    alert('Fitur mulai pembukuan 2027 hanya dapat dijalankan pada tahun 2027.');
+    return;
+  }
+  if(!yearEndArchiveDownloaded){
+    alert('Unduh arsip lengkap 2026 terlebih dahulu.');
+    return;
+  }
+  const first=confirm('PERIKSA ARSIP: Apakah file ARSIP-LENGKAP-NOTA-SERVICE-KDI-2026 sudah benar-benar tersimpan dan dapat ditemukan? Jika belum, tekan Batal.');
+  if(!first)return;
+  const second=confirm('KONFIRMASI AKHIR: Transaksi kasir dan pengeluaran akan dikosongkan. Service berstatus Diambil akan diarsipkan dan dikeluarkan dari daftar aktif. Stok, jumlah stok, pelanggan, pengaturan, dan service yang belum diambil tetap dipertahankan. Lanjutkan?');
+  if(!second)return;
+  try{
+    const closedServices=db.services.filter(s=>String(s.status||'').trim()==='Diambil');
+    const carriedServices=db.services.filter(s=>String(s.status||'').trim()!=='Diambil');
+    db.sales=[];
+    db.expenses=[];
+    db.services=carriedServices;
+    save();
+    yearEndArchiveDownloaded=false;
+    const btn=document.getElementById('start2027Btn');
+    if(btn)btn.disabled=true;
+    const status=document.getElementById('yearEndStatus');
+    if(status)status.textContent='Pembukuan baru sudah dimulai. Stok, pelanggan, dan service yang belum diambil tetap tersedia.';
+    alert('Pembukuan baru berhasil dimulai. Transaksi kasir dan pengeluaran sudah dikosongkan. '+carriedServices.length+' service belum diambil tetap dipertahankan. Simpan arsip 2026 di tempat aman.');
+    showPage('dashboard');
+  }catch(err){
+    alert('Pembukuan belum berhasil diubah: '+err.message+'. Jangan hapus data situs. Pulihkan dari backup jika diperlukan.');
+  }
+}
+
 function exportData(){let payload={app:'Service Drone Kendari',version:9.6,exported_at:new Date().toISOString(),data:db};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-service-drone-kendari-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function importData(event){let file=event.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let parsed=JSON.parse(reader.result),incoming=parsed.data||parsed;if(!incoming||!Array.isArray(incoming.services)||!Array.isArray(incoming.sales)||!Array.isArray(incoming.stock))throw new Error('Format backup tidak sesuai');if(!confirm('Pemulihan akan MENGGANTI seluruh data yang saat ini ada di aplikasi. Lanjutkan?'))return;db={services:incoming.services,sales:incoming.sales,stock:incoming.stock,expenses:Array.isArray(incoming.expenses)?incoming.expenses:[]};save();alert('Backup berhasil dipulihkan.')}catch(err){alert('File backup tidak valid atau rusak: '+err.message)}finally{event.target.value=''}};reader.readAsText(file)}
 function exportCSV(){let rows=[['ID','Tanggal','Pelanggan','Item','Jumlah','Harga','Total','Metode'],...db.sales.map(s=>[s.id,s.date,s.customer,s.item,s.qty,s.price,s.total,s.method])];let csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='laporan-transaksi-service-drone.csv';a.click()}
