@@ -1,0 +1,24 @@
+PEMBARUAN NOTA SERVICE KDI - V9.6.3.8
+
+Isi paket:
+- index.html
+- manifest.json
+- sw.js
+- logo-service-drone.webp
+- apple-touch-icon.png
+- icon-192.png
+- icon-512.png
+
+Nama aplikasi di layar utama iPhone: Nota Service KDI
+Ikon aplikasi: logo Service Drone Kendari.
+
+PENTING:
+1. Jangan hapus data website atau data aplikasi pada iPhone.
+2. Unggah seluruh isi paket ke folder GitHub Pages yang sama, menggantikan file lama.
+3. Pastikan manifest.json, sw.js, logo-service-drone.webp, apple-touch-icon.png,
+   icon-192.png, dan icon-512.png berada sejajar dengan index.html.
+4. Setelah situs diperbarui, buka situs di Safari. Jika ikon lama masih terlihat,
+   hapus hanya ikon pintasan lama dari Home Screen, lalu gunakan Bagikan > Tambahkan ke Layar Utama.
+   Jangan pilih Hapus Riwayat dan Data Situs Web.
+5. Jika iPhone masih menampilkan nama lama, hapus pintasan lama lalu tambahkan ulang.
+   Data kasir tersimpan di penyimpanan situs dan tidak ikut terhapus saat pintasan dihapus.
