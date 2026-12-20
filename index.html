@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SDK Kasir"><link rel="manifest" href="manifest.json">
-<title>Service Drone Kendari V9.6.2.7</title>
+<title>Service Drone Kendari V9.6.2.8</title>
 <style>
 :root{--bg:#080e19;--panel:#101a2b;--panel2:#162238;--line:#26364f;--txt:#edf4ff;--muted:#91a3bd;--blue:#3b82f6;--cyan:#22d3ee;--green:#22c55e;--red:#fb7185;--amber:#fbbf24}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#17335b 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -146,6 +146,34 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   #serviceTable .service-cards { display: none !important; }
 }
 
+
+/* V9.6.2.8: tata letak kasir mobile; handler dan struktur data transaksi tetap. */
+.sale-cards{display:none}
+@media(max-width:760px){
+  #kasir>.two{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  #kasir>.two>.card{width:100%;min-width:0;padding:18px!important}
+  #kasir #saleForm{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  #kasir #saleForm>div{grid-column:1/-1!important;min-width:0!important}
+  #kasir #saleForm>div:nth-of-type(3),#kasir #saleForm>div:nth-of-type(4){grid-column:span 1!important}
+  #kasir #saleForm label{font-size:15px!important;line-height:1.4;margin-bottom:7px}
+  #kasir #saleForm input,#kasir #saleForm select{width:100%;min-width:0;min-height:58px!important;padding:14px 15px!important;font-size:17px!important;border-radius:13px!important}
+  #kasir #saleForm button[type=submit]{width:100%;min-height:58px;font-size:17px!important}
+  #kasir>.two>.card:nth-child(2){order:2}
+  #kasir>.two>.card:nth-child(2) .notice{font-size:15px;line-height:1.5;padding:14px}
+  #kasir .sale-table-desktop{display:none!important}
+  #kasir .sale-cards{display:block!important;width:100%}
+  #kasir .sale-card{background:#111d30;border:1px solid var(--line);border-radius:15px;padding:16px;margin:11px 0;min-width:0;overflow:hidden}
+  #kasir .sale-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+  #kasir .sale-card-head>div{min-width:0;flex:1}
+  #kasir .sale-card h3{font-size:17px;line-height:1.35;margin:0 0 5px;overflow-wrap:anywhere}
+  #kasir .sale-card-head .muted{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+  #kasir .sale-card-item{display:flex;flex-direction:column;gap:5px;padding:12px 0;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+  #kasir .sale-card-total{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+  #kasir .sale-card-total strong{font-size:18px;text-align:right;overflow-wrap:anywhere}
+  #kasir .sale-card-note{font-size:13px;margin:10px 0 0;overflow-wrap:anywhere}
+}
+@media(max-width:360px){#kasir #saleForm>div:nth-of-type(3),#kasir #saleForm>div:nth-of-type(4){grid-column:1/-1!important}}
+@media(min-width:761px){#kasir .sale-table-desktop{display:block}#kasir .sale-cards{display:none}}
 </style></head>
 <body>
 <header><div class="brand"><div class="logo"><img src="logo-service-drone.webp" alt="Logo Service Drone Kendari"></div><div><b>SERVICE DRONE KENDARI</b><small>Kasir & Manajemen Service</small></div></div><div class="small muted" id="today"></div></header>
@@ -236,7 +264,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.2.7 Service Mobile Fix</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.2.8 Kasir Mobile Fix</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';});let servicePhotoData='',repairPhotoData='',pickupPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -260,7 +288,13 @@ function serviceRows(){
  const mobile='<div class="service-cards">'+db.services.map(s=>`<article class="service-card"><div class="service-card-head"><div><h3>${esc(s.customer)}</h3><div class="muted">${esc(s.id)} • ${esc(s.date)}</div></div><span class="pill ${['Selesai','Diambil'].includes(s.status)?'done':'wait'}">${esc(s.status)}</span></div><p><b>Drone:</b> ${esc(s.model)}<br><b>WhatsApp:</b> ${esc(s.phone||'-')}</p><p><b>Keluhan:</b><br>${esc(s.problem)}</p><div class="costline"><span>Estimasi</span><span>${rupiah(s.estimate)}</span></div><div class="muted">DP diterima: ${rupiah(s.dp)}</div>${s.pickupAt?`<div class="notice" style="margin-top:9px">✓ Sudah diambil: ${esc(new Date(s.pickupAt).toLocaleString('id-ID'))} oleh ${esc(s.pickupBy||s.customer)}</div>`:''}<label style="margin-top:10px">Status pengerjaan</label><select onchange="setStatus('${s.id}',this.value)">${statusOptions.map(v=>`<option ${s.status===v?'selected':''}>${v}</option>`).join('')}</select><div class="service-actions"><button class="secondary" onclick="printService('${s.id}')">🧾 Nota</button>${canPickup(s)?`<button class="pickup-action" onclick="confirmPickup('${s.id}')">📦 KONFIRMASI PENGAMBILAN</button>`:''}${s.pickupAt?`<button class="secondary" onclick="printHandover('${s.id}')">📄 Bukti Serah Terima</button><button class="secondary" onclick="sendPickupWA('${s.id}')">Kirim WA</button>`:''}<button class="secondary" onclick="addHistory('${s.id}')">🕘 Riwayat</button><button class="secondary" onclick="sendWA('${s.id}')">WhatsApp</button><button class="secondary status-wa" onclick="sendStatusWA('${s.id}')">🔔 WA Status</button><button class="danger" onclick="del('services','${s.id}')">Hapus</button></div></article>`).join('')+'</div>';
  return desktop+mobile;
 }
-function saleRows(){if(!db.sales.length)return '<div class="empty">Belum ada transaksi.</div>';return '<div class="tablewrap"><table><thead><tr><th>No. Transaksi</th><th>Tanggal</th><th>Pelanggan</th><th>Item</th><th>Total</th><th>Bayar</th></tr></thead><tbody>'+db.sales.map(s=>`<tr><td>${esc(s.id)}</td><td>${esc(s.date)}</td><td>${esc(s.customer)}</td><td>${esc(s.item)} × ${s.qty}</td><td>${rupiah(s.total)}</td><td>${esc(s.method)}</td></tr>`).join('')+'</tbody></table></div>'}
+function saleRows(){
+ if(!db.sales.length)return '<div class="empty">Belum ada transaksi.</div>';
+ const rows=db.sales.map(s=>`<tr><td>${esc(s.id)}</td><td>${esc(s.date)}</td><td>${esc(s.customer)}</td><td>${esc(s.item)} × ${s.qty}</td><td>${rupiah(s.total)}</td><td>${esc(s.method)}</td></tr>`).join('');
+ const desktop='<div class="tablewrap sale-table-desktop"><table><thead><tr><th>No. Transaksi</th><th>Tanggal</th><th>Pelanggan</th><th>Item</th><th>Total</th><th>Bayar</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ const mobile='<div class="sale-cards">'+db.sales.map(s=>`<article class="sale-card"><div class="sale-card-head"><div><h3>${esc(s.customer||'Umum')}</h3><div class="muted">${esc(s.id)} · ${esc(s.date)}</div></div><span class="pill">${esc(s.method)}</span></div><div class="sale-card-item"><b>Barang / jasa</b><span>${esc(s.item)} × ${s.qty}</span></div><div class="sale-card-total"><span>Total transaksi</span><strong>${rupiah(s.total)}</strong></div>${s.note?`<p class="muted sale-card-note">Catatan: ${esc(s.note)}</p>`:''}</article>`).join('')+'</div>';
+ return desktop+mobile;
+}
 function stockRows(){if(!db.stock.length)return '<div class="empty">Belum ada barang. Tambahkan sparepart atau aksesoris di formulir.</div>';return '<div class="tablewrap"><table><thead><tr><th>Barang</th><th>Kategori</th><th>Stok</th><th>Modal</th><th>Harga jual</th><th>Aksi</th></tr></thead><tbody>'+db.stock.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.category)}</td><td>${s.qty}</td><td>${rupiah(s.cost)}</td><td>${rupiah(s.price)}</td><td><button class="secondary" onclick="addQty('${s.id}')">+ Stok</button> <button class="danger" onclick="del('stock','${s.id}')">×</button></td></tr>`).join('')+'</tbody></table></div>'}
 const signatureCanvas=document.getElementById('pickupSignature');
 const signatureCtx=signatureCanvas.getContext('2d');
