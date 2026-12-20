@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SDK Kasir"><link rel="manifest" href="manifest.json">
-<title>Service Drone Kendari V9.6.1</title>
+<title>Service Drone Kendari V9.6.2.1</title>
 <style>
 :root{--bg:#080e19;--panel:#101a2b;--panel2:#162238;--line:#26364f;--txt:#edf4ff;--muted:#91a3bd;--blue:#3b82f6;--cyan:#22d3ee;--green:#22c55e;--red:#fb7185;--amber:#fbbf24}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#17335b 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -33,6 +33,14 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
 .signature-wrap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px}.signature-wrap canvas{display:block;width:100%;height:150px;touch-action:none;cursor:crosshair}.signature-tools{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:7px}.signature-tools small{color:#64748b}.pickup-photo-preview{max-width:100%;max-height:130px;border-radius:8px;margin-top:8px;display:none}
 @media(max-width:760px){.pickup-modal{padding:16px;border-radius:16px}.pickup-modal .modal-actions button{flex:1}}
 \n@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.topline h1{font-size:21px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:13px}.stat .value{font-size:20px}.service-table-desktop{display:none}.service-cards{display:block}.service-card .service-actions button{font-size:13px}.service-card .service-card-head{align-items:center}}
+/* Perbaikan khusus kartu laporan agar angka tidak terpotong pada iPhone */
+#monthlyFinanceReport .finance-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+#monthlyFinanceReport .finance-stats>.card{min-width:0!important;overflow:hidden;padding:14px 12px}
+#monthlyFinanceReport .finance-stats .label{line-height:1.35;overflow-wrap:anywhere}
+#monthlyFinanceReport .finance-stats .value{font-size:clamp(15px,2.1vw,22px);line-height:1.2;white-space:normal;overflow-wrap:anywhere;word-break:break-word;letter-spacing:-.4px}
+#monthlyFinanceReport #monthlyGrandNet{overflow-wrap:anywhere;word-break:break-word;line-height:1.2}
+@media(max-width:600px){#monthlyFinanceReport .finance-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#monthlyFinanceReport .finance-stats>.card{padding:13px 11px}#monthlyFinanceReport .finance-stats .value{font-size:clamp(16px,4.6vw,20px)}}
+@media(max-width:350px){#monthlyFinanceReport .finance-stats{grid-template-columns:1fr!important}}
 </style></head>
 <body>
 <header><div class="brand"><div class="logo"><img src="logo-service-drone.webp" alt="Logo Service Drone Kendari"></div><div><b>SERVICE DRONE KENDARI</b><small>Kasir & Manajemen Service</small></div></div><div class="small muted" id="today"></div></header>
@@ -88,7 +96,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
  <h2>📊 Laporan Penghasilan Bulanan</h2>
  <p class="muted small">Rekap penerimaan jasa service dan keuntungan penjualan barang. Biaya teknisi serta operasional tidak dihitung.</p>
  <div class="formgrid" style="max-width:320px;margin-bottom:14px"><div><label for="financeMonth">Pilih bulan</label><input id="financeMonth" type="month"></div></div>
- <div class="grid">
+ <div class="grid finance-stats">
   <div class="card stat"><div class="label">Penerimaan jasa service</div><div class="value" id="monthlyServiceIncome">Rp0</div></div>
   <div class="card stat"><div class="label">Modal sparepart service</div><div class="value" id="monthlyServiceParts">Rp0</div></div>
   <div class="card stat"><div class="label">Bersih jasa service</div><div class="value" id="monthlyServiceNet">Rp0</div></div>
@@ -123,7 +131,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.2 Laporan Bulanan</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.2.1 Laporan Bulanan</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';});let servicePhotoData='',repairPhotoData='',pickupPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
