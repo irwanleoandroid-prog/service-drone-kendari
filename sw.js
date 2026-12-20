@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sdk-v9-6-2-6-service-mobile-fix';
+const CACHE_NAME = 'sdk-v9-6-2-7-service-list-mobile-fix';
 const CORE = ['./', './index.html', './manifest.json', './logo-service-drone.webp'];
 self.addEventListener('install', event => {
   self.skipWaiting();
