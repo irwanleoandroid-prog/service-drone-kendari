@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SDK Kasir"><link rel="manifest" href="manifest.json">
-<title>Service Drone Kendari V9.6.2.8</title>
+<title>Service Drone Kendari V9.6.2.9</title>
 <style>
 :root{--bg:#080e19;--panel:#101a2b;--panel2:#162238;--line:#26364f;--txt:#edf4ff;--muted:#91a3bd;--blue:#3b82f6;--cyan:#22d3ee;--green:#22c55e;--red:#fb7185;--amber:#fbbf24}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#17335b 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -150,6 +150,9 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
 /* V9.6.2.8: tata letak kasir mobile; handler dan struktur data transaksi tetap. */
 .sale-cards{display:none}
 @media(max-width:760px){
+  /* V9.6.2.9: ruang aman agar tombol terakhir tidak tertutup footer tetap */
+  main{padding-bottom:calc(150px + env(safe-area-inset-bottom, 0px))!important}
+  .bottom{padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px));line-height:1.4}
   #kasir>.two{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
   #kasir>.two>.card{width:100%;min-width:0;padding:18px!important}
   #kasir #saleForm{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
@@ -264,7 +267,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.2.8 Kasir Mobile Fix</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.2.9 Kasir Footer Fix</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';});let servicePhotoData='',repairPhotoData='',pickupPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
