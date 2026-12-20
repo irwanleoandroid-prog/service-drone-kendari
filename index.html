@@ -275,7 +275,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.9 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.10 Nota Service KDI</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';x.repairPhotos ||= [];if(x.showRepairPhotos===undefined)x.showRepairPhotos=true;});let servicePhotoData='',repairPhotoData='',repairPhotosData=[],pickupPhotoData='',pickupCustomerPhotoData='',pickupByPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -296,7 +296,7 @@ function serviceRows(){
  if(!db.services.length)return '<div class="empty">Belum ada data service.</div>';
  const statusOptions=['Diterima','Diagnosa','Menunggu Persetujuan','Pengerjaan','Selesai','Diambil'];
  const desktop='<div class="tablewrap service-table-desktop"><table><thead><tr><th>No. Service</th><th>Pelanggan / Drone</th><th>Keluhan</th><th>Biaya</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+db.services.map(s=>`<tr><td>${esc(s.id)}<br><span class="muted small">${esc(s.date)}</span></td><td>${esc(s.customer)}<br><span class="muted small">${esc(s.model)} • ${esc(s.phone||'-')}</span></td><td>${esc(s.problem)}</td><td>${rupiah(s.estimate)}<br><span class="muted small">DP ${rupiah(s.dp)}</span></td><td><select onchange="setStatus('${s.id}',this.value)">${statusOptions.map(v=>`<option ${s.status===v?'selected':''}>${v}</option>`).join('')}</select></td><td><button class="secondary" onclick="printService('${s.id}')">Nota</button> ${canPickup(s)?`<button class="pickup-action" onclick="confirmPickup('${s.id}')">📦 KONFIRMASI PENGAMBILAN</button>`:''} ${s.pickupAt?`<button class="secondary" onclick="printHandover('${s.id}')">📄 Bukti Serah Terima</button><button class="secondary" onclick="sendPickupWA('${s.id}')">Kirim WA</button>`:''} <button class="secondary" onclick="addHistory('${s.id}')">Riwayat</button> <button class="secondary status-wa" onclick="sendStatusWA('${s.id}')">📲 Kirim WA Status</button> <button class="danger" onclick="del('services','${s.id}')">×</button></td></tr>`).join('')+'</tbody></table></div>';
- const mobile='<div class="service-cards">'+db.services.map(s=>`<article class="service-card"><div class="service-card-head"><div><h3>${esc(s.customer)}</h3><div class="muted">${esc(s.id)} • ${esc(s.date)}</div></div><span class="pill ${['Selesai','Diambil'].includes(s.status)?'done':'wait'}">${esc(s.status)}</span></div><p><b>Drone:</b> ${esc(s.model)}<br><b>WhatsApp:</b> ${esc(s.phone||'-')}</p><p><b>Keluhan:</b><br>${esc(s.problem)}</p><div class="costline"><span>Estimasi</span><span>${rupiah(s.estimate)}</span></div><div class="muted">DP diterima: ${rupiah(s.dp)}</div>${s.pickupAt?`<div class="notice" style="margin-top:9px">✓ Sudah diambil: ${esc(new Date(s.pickupAt).toLocaleString('id-ID'))} oleh ${esc(s.pickupBy||s.customer)}</div>`:''}<label style="margin-top:10px">Status pengerjaan</label><select onchange="setStatus('${s.id}',this.value)">${statusOptions.map(v=>`<option ${s.status===v?'selected':''}>${v}</option>`).join('')}</select><div class="service-actions"><button class="secondary" onclick="printService('${s.id}')">🧾 Nota</button>${canPickup(s)?`<button class="pickup-action" onclick="confirmPickup('${s.id}')">📦 KONFIRMASI PENGAMBILAN</button>`:''}${s.pickupAt?`<button class="secondary" onclick="printHandover('${s.id}')">📄 Bukti Serah Terima</button><button class="secondary" onclick="sendPickupWA('${s.id}')">Kirim WA</button>`:''}<button class="secondary" onclick="addHistory('${s.id}')">🕘 Riwayat</button><button class="secondary status-wa" onclick="sendStatusWA('${s.id}')">📲 Kirim WA Status</button><button class="danger" onclick="del('services','${s.id}')">Hapus</button></div></article>`).join('')+'</div>';
+ const mobile='<div class="service-cards">'+db.services.map(s=>`<article class="service-card"><div class="service-card-head"><div><h3>${esc(s.customer)}</h3><div class="muted">${esc(s.id)} • ${esc(s.date)}</div></div><span class="pill ${['Selesai','Diambil'].includes(s.status)?'done':'wait'}">${esc(s.status)}</span></div><p><b>Drone:</b> ${esc(s.model)}<br><b>WhatsApp:</b> ${esc(s.phone||'-')}</p><p><b>Keluhan:</b><br>${esc(s.problem)}</p><div class="costline"><span>Estimasi</span><span>${rupiah(s.estimate)}</span></div><div class="muted">DP diterima: ${rupiah(s.dp)}</div>${s.pickupAt?`<div class="notice" style="margin-top:9px">✓ Sudah diambil: ${esc(new Date(s.pickupAt).toLocaleString('id-ID'))} oleh ${esc(s.pickupBy||s.customer)}</div>`:''}<label style="margin-top:10px">Status pengerjaan</label><select onchange="setStatus('${s.id}',this.value)">${statusOptions.map(v=>`<option ${s.status===v?'selected':''}>${v}</option>`).join('')}</select>${s.status==='Pengerjaan'?`<div class="repair-progress-upload" style="margin:12px 0;padding:12px;border:1px solid #29415f;border-radius:14px;background:#0d1b2e"><b>📷 Foto Proses Pengerjaan</b><p class="muted small" style="margin:6px 0">Tambahkan foto setelah status diubah menjadi Pengerjaan. Maksimal ${Number(s.repairPhotoLimit||4)} foto untuk service ini.</p><input type="file" accept="image/*" multiple onchange="uploadProgressPhotos('${s.id}',this)" style="width:100%;padding:8px"><div class="muted small" style="margin-top:6px">${(s.repairPhotos||[]).length} foto tersimpan</div></div>`:''}<div class="service-actions"><button class="secondary" onclick="printService('${s.id}')">🧾 Nota</button>${canPickup(s)?`<button class="pickup-action" onclick="confirmPickup('${s.id}')">📦 KONFIRMASI PENGAMBILAN</button>`:''}${s.pickupAt?`<button class="secondary" onclick="printHandover('${s.id}')">📄 Bukti Serah Terima</button><button class="secondary" onclick="sendPickupWA('${s.id}')">Kirim WA</button>`:''}<button class="secondary" onclick="addHistory('${s.id}')">🕘 Riwayat</button><button class="secondary status-wa" onclick="sendStatusWA('${s.id}')">📲 Kirim WA Status</button><button class="danger" onclick="del('services','${s.id}')">Hapus</button></div></article>`).join('')+'</div>';
  return desktop+mobile;
 }
 function saleRows(){
@@ -348,6 +348,44 @@ document.getElementById('pickupForm').onsubmit=e=>{
  s.history ||= [];s.history.unshift({date:now.toLocaleString('id-ID'),status:'Diambil',note:'Drone diserahkan kepada '+who+' ('+relation+'). Pembayaran saat pengambilan: '+rupiah(s.pickupPaid)+' via '+s.pickupMethod+'. Bukti serah terima ditandatangani secara digital.'+(s.pickupNote?' Catatan: '+s.pickupNote:'')});
  closePickupModal();save();alert('Pengambilan berhasil dicatat. Bukti serah terima dan tanda tangan tersimpan. Garansi jasa mulai berjalan sejak '+now.toLocaleString('id-ID')+'.');
 };
+async function uploadProgressPhotos(i,input){
+ const s=db.services.find(x=>x.id===i);if(!s||!input.files||!input.files.length)return;
+ const existing=Array.isArray(s.repairPhotos)?s.repairPhotos:[];
+ const limit=Math.min(4,Math.max(2,Number(s.repairPhotoLimit||4)));
+ const files=Array.from(input.files);
+ if(existing.length+files.length>limit){alert('Maksimal '+limit+' foto untuk service ini. Saat ini sudah tersimpan '+existing.length+' foto.');input.value='';return}
+ const added=[];
+ for(const file of files){
+  if(!file.type.startsWith('image/'))continue;
+  const data=await new Promise(resolve=>{
+   const reader=new FileReader();
+   reader.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+     const canvas=document.createElement('canvas');
+     const scale=Math.min(1,1000/Math.max(img.width,img.height));
+     canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+     canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+     resolve(canvas.toDataURL('image/jpeg',.62));
+    };
+    img.onerror=()=>resolve('');
+    img.src=ev.target.result;
+   };
+   reader.onerror=()=>resolve('');
+   reader.readAsDataURL(file);
+  });
+  if(data)added.push(data);
+ }
+ s.repairPhotos=existing.concat(added);
+ s.repairPhotoLimit=limit;
+ s.repairPhotoDates ||= [];
+ added.forEach(()=>s.repairPhotoDates.push(date()));
+ s.history ||= [];
+ if(added.length)s.history.unshift({date:date(),status:s.status,note:added.length+' foto dokumentasi proses pengerjaan ditambahkan.'});
+ input.value='';
+ try{save();alert(added.length+' foto proses pengerjaan berhasil disimpan pada service '+s.id+'.');}
+ catch(err){alert('Penyimpanan gagal. Kemungkinan ruang penyimpanan iPhone penuh. Coba kurangi ukuran atau jumlah foto.');}
+}
 function setStatus(i,v){
  let s=db.services.find(x=>x.id===i);if(!s)return;
  if(v==='Diambil'){if(s.status==='Diambil'&&s.pickupAt)return;confirmPickup(i);return}
