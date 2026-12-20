@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sdk-v9-6-2-1-monthly-layout';
+const CACHE_NAME = 'sdk-v9-6-2-2-stock-input-large';
 const CORE = ['./', './index.html', './manifest.json', './logo-service-drone.webp'];
 self.addEventListener('install', event => {
   self.skipWaiting();

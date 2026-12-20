@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SDK Kasir"><link rel="manifest" href="manifest.json">
-<title>Service Drone Kendari V9.6.2.1</title>
+<title>Service Drone Kendari V9.6.2.2</title>
 <style>
 :root{--bg:#080e19;--panel:#101a2b;--panel2:#162238;--line:#26364f;--txt:#edf4ff;--muted:#91a3bd;--blue:#3b82f6;--cyan:#22d3ee;--green:#22c55e;--red:#fb7185;--amber:#fbbf24}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#17335b 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -41,6 +41,19 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
 #monthlyFinanceReport #monthlyGrandNet{overflow-wrap:anywhere;word-break:break-word;line-height:1.2}
 @media(max-width:600px){#monthlyFinanceReport .finance-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#monthlyFinanceReport .finance-stats>.card{padding:13px 11px}#monthlyFinanceReport .finance-stats .value{font-size:clamp(16px,4.6vw,20px)}}
 @media(max-width:350px){#monthlyFinanceReport .finance-stats{grid-template-columns:1fr!important}}
+
+/* V9.6.2.2: form input stok dibuat lebih lega untuk pengisian nominal di iPhone */
+@media(max-width:900px){
+  #stok>.two{grid-template-columns:1fr!important}
+  #stok #stockForm{grid-template-columns:1fr!important;gap:14px!important}
+  #stok #stockForm>div{grid-column:1/-1!important}
+  #stok #stockForm input,#stok #stockForm select{min-height:58px!important;padding:14px 15px!important;font-size:18px!important;width:100%!important}
+  #stok #stockForm label{font-size:15px!important;margin-bottom:7px!important}
+  #stok #stockForm button{min-height:54px!important;font-size:17px!important;padding:13px 18px!important}
+  #stok>.two>.card{width:100%!important}
+}
+#stok #stockForm input[type=number]{font-variant-numeric:tabular-nums;letter-spacing:.2px}
+
 </style></head>
 <body>
 <header><div class="brand"><div class="logo"><img src="logo-service-drone.webp" alt="Logo Service Drone Kendari"></div><div><b>SERVICE DRONE KENDARI</b><small>Kasir & Manajemen Service</small></div></div><div class="small muted" id="today"></div></header>
@@ -131,7 +144,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.2.1 Laporan Bulanan</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.2.2 Input Stok Lebih Besar</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';});let servicePhotoData='',repairPhotoData='',pickupPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
