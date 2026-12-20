@@ -273,7 +273,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3 PDF Share Fix</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.4 Tombol Tutup Nota</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';});let servicePhotoData='',repairPhotoData='',pickupPhotoData='',pickupCustomerPhotoData='',pickupByPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -492,7 +492,7 @@ function printService(i){
   #serviceTable .service-cards { display: none !important; }
 }
 
-</style></head><body data-service-id="${esc(s.id)}"><div class="toolbar"><button id="pdfShareBtn" onclick="shareNotaPDF()">⬇ Buat / Bagikan PDF</button><button class="secondary" onclick="window.print()">Cetak</button><button class="secondary" onclick="setFormat('a4')">Nota A4</button><button class="secondary" onclick="setFormat('compact')">Nota Ringkas 80 mm</button></div><div class="stamp-settings"><label><input type="checkbox" id="showCompanyStamp" checked> Tampilkan stempel &amp; tanda tangan</label><label>Ganti gambar <input type="file" id="replaceCompanyStamp" accept="image/*"></label><span id="stampSettingStatus">Gambar bawaan aktif</span></div>
+</style></head><body data-service-id="${esc(s.id)}"><div class="toolbar"><button id="pdfShareBtn" onclick="shareNotaPDF()">⬇ Buat / Bagikan PDF</button><button class="secondary" onclick="window.print()">Cetak</button><button class="secondary" onclick="setFormat('a4')">Nota A4</button><button class="secondary" onclick="setFormat('compact')">Nota Ringkas 80 mm</button><button class="secondary" id="closeNotaBtn" onclick="closeNotaWindow()">✕ Tutup Nota</button></div><div class="stamp-settings"><label><input type="checkbox" id="showCompanyStamp" checked> Tampilkan stempel &amp; tanda tangan</label><label>Ganti gambar <input type="file" id="replaceCompanyStamp" accept="image/*"></label><span id="stampSettingStatus">Gambar bawaan aktif</span></div>
  <style id="pageSize">@page{size:A4;margin:0}
 /* V9.6.2.7: Service mobile layout; hanya tata letak, tanpa mengubah data atau handler. */
 @media(max-width:900px){
@@ -548,6 +548,17 @@ function printService(i){
 <script>
 const STAMP_KEY="sdk_nota_stamp_signature_v1";const STAMP_SHOW_KEY="sdk_nota_stamp_show_v1";function stampStore(){try{return window.opener&&window.opener.localStorage?window.opener.localStorage:window.localStorage}catch(e){return null}}function initStampControls(){const store=stampStore(),img=document.getElementById("companyStampImage"),block=document.getElementById("companySignBlock"),toggle=document.getElementById("showCompanyStamp"),file=document.getElementById("replaceCompanyStamp"),status=document.getElementById("stampSettingStatus");let saved=null,show=true;try{saved=store&&store.getItem(STAMP_KEY);show=store?store.getItem(STAMP_SHOW_KEY)!=="0":true}catch(e){}if(saved)img.src=saved;toggle.checked=show;block.style.display=show?"block":"none";status.textContent=saved?"Gambar tersimpan aktif":"Gambar bawaan aktif";toggle.addEventListener("change",()=>{block.style.display=toggle.checked?"block":"none";try{if(store)store.setItem(STAMP_SHOW_KEY,toggle.checked?"1":"0")}catch(e){status.textContent="Tidak dapat menyimpan pengaturan"}});file.addEventListener("change",()=>{const f=file.files&&file.files[0];if(!f)return;if(!f.type.startsWith("image/")){alert("Pilih file gambar JPG atau PNG.");return}const reader=new FileReader();reader.onload=()=>{img.src=reader.result;block.style.display=toggle.checked?"block":"none";try{if(store){store.setItem(STAMP_KEY,reader.result);status.textContent="Gambar baru tersimpan"}else status.textContent="Gambar berubah untuk nota ini saja"}catch(e){status.textContent="Penyimpanan penuh; gambar hanya untuk nota ini"}};reader.readAsDataURL(f)})}document.addEventListener("DOMContentLoaded",initStampControls);
 function setFormat(mode){document.body.classList.toggle("compact",mode==="compact");document.getElementById("pageSize").textContent=mode==="compact"?"@page{size:80mm auto;margin:0}":"@page{size:A4;margin:0}"}
+function closeNotaWindow(){
+ try{window.close()}catch(e){}
+ setTimeout(()=>{
+  if(!window.closed){
+   const back=document.referrer;
+   if(back){window.location.href=back;}
+   else if(window.history.length>1){window.history.back();}
+   else{alert('Silakan tutup tab nota ini untuk kembali ke aplikasi Service Drone Kendari.');}
+  }
+ },250);
+}
 async function shareNotaPDF(){
  const btn=document.getElementById("pdfShareBtn");
  const original=btn.textContent; btn.disabled=true; btn.textContent="Menyiapkan PDF…";
