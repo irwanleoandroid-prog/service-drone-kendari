@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SDK Kasir"><link rel="manifest" href="manifest.json">
-<title>Service Drone Kendari V9.6.2.5</title>
+<title>Service Drone Kendari V9.6.2.6</title>
 <style>
 :root{--bg:#080e19;--panel:#101a2b;--panel2:#162238;--line:#26364f;--txt:#edf4ff;--muted:#91a3bd;--blue:#3b82f6;--cyan:#22d3ee;--green:#22c55e;--red:#fb7185;--amber:#fbbf24}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#17335b 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -107,6 +107,24 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   #dashboard .section.two .actions button:first-child{grid-column:auto}
 }
 
+
+/* V9.6.2.6: Service mobile layout; hanya tata letak, tanpa mengubah data atau handler. */
+@media(max-width:900px){
+  #service>.two{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  #service>.two>.card{width:100%;min-width:0;padding:18px!important}
+  #service #serviceForm{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  #service #serviceForm>div{grid-column:1/-1!important;min-width:0!important}
+  #service #serviceForm label{font-size:14px!important;line-height:1.4;margin-bottom:7px}
+  #service #serviceForm input:not([type=file]),#service #serviceForm select{width:100%;min-height:58px!important;padding:14px 15px!important;font-size:16px!important;border-radius:12px!important}
+  #service #serviceForm textarea{width:100%;min-height:112px!important;padding:14px 15px!important;font-size:16px!important;line-height:1.45;border-radius:12px!important}
+  #service #serviceForm input[type=file]{width:100%;min-height:58px;padding:12px!important;font-size:14px!important;border-radius:12px!important;background:#091321}
+  #service #serviceForm button[type=submit]{width:100%;min-height:56px;font-size:16px!important}
+  #service>.two>.card:nth-child(2) h2{margin-bottom:12px}
+  #service>.two>.card:nth-child(2) .itemline{align-items:center;gap:12px;padding:13px 0;min-height:58px}
+  #service>.two>.card:nth-child(2) .itemline>span:first-child{flex:1;min-width:0;font-size:15px;line-height:1.4}
+  #service>.two>.card:nth-child(2) .itemline .pill{flex:0 0 auto;white-space:nowrap;border-radius:999px;padding:7px 11px;font-size:12px;line-height:1.2}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div class="logo"><img src="logo-service-drone.webp" alt="Logo Service Drone Kendari"></div><div><b>SERVICE DRONE KENDARI</b><small>Kasir & Manajemen Service</small></div></div><div class="small muted" id="today"></div></header>
@@ -197,7 +215,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.2.5 Dashboard Mobile Fix</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.2.6 Service Mobile Fix</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';});let servicePhotoData='',repairPhotoData='',pickupPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -367,8 +385,44 @@ function printService(i){
  body.compact .sheet{width:80mm;min-height:0;margin:10px auto;padding:7mm;border-top-width:5px}body.compact .head{gap:8px;padding-bottom:8px}body.compact .logo{width:48px;height:48px}body.compact .brand h1{font-size:14px}body.compact .brand p{font-size:9px}body.compact .brand .contact{font-size:8px}body.compact .doc-title h2{font-size:14px}body.compact .meta{grid-template-columns:1fr;font-size:10px}body.compact .box{padding:8px;margin-top:8px}body.compact .box h3{font-size:10px}body.compact .box p,body.compact td{font-size:10px}body.compact .qr{width:70px;height:70px}body.compact .sign{margin-top:35px;font-size:10px}
  @media print{body{background:white}.toolbar{display:none}.sheet{margin:0 auto;box-shadow:none}body.compact .sheet{width:80mm;padding:5mm}@page{size:A4;margin:0}}
  @media(max-width:850px){.sheet{width:100%;min-height:0;margin:0;padding:18px}.head{gap:10px}.logo{width:60px;height:60px}.brand h1{font-size:17px}}
- </style></head><body><div class="toolbar"><button onclick="window.print()">⬇ Simpan PDF / Cetak</button><button class="secondary" onclick="setFormat('a4')">Nota A4</button><button class="secondary" onclick="setFormat('compact')">Nota Ringkas 80 mm</button></div>
- <style id="pageSize">@page{size:A4;margin:0}</style><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp" alt="Logo Service Drone Kendari"><div class="brand"><h1>SERVICE DRONE KENDARI</h1><p>Kasir & Manajemen Service Drone</p><p class="contact">BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara</p><p class="contact">WhatsApp: 0811-4091-1550</p><p>Nota penerimaan, pemeriksaan, dan pengerjaan drone</p></div></div>
+ 
+/* V9.6.2.6: Service mobile layout; hanya tata letak, tanpa mengubah data atau handler. */
+@media(max-width:900px){
+  #service>.two{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  #service>.two>.card{width:100%;min-width:0;padding:18px!important}
+  #service #serviceForm{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  #service #serviceForm>div{grid-column:1/-1!important;min-width:0!important}
+  #service #serviceForm label{font-size:14px!important;line-height:1.4;margin-bottom:7px}
+  #service #serviceForm input:not([type=file]),#service #serviceForm select{width:100%;min-height:58px!important;padding:14px 15px!important;font-size:16px!important;border-radius:12px!important}
+  #service #serviceForm textarea{width:100%;min-height:112px!important;padding:14px 15px!important;font-size:16px!important;line-height:1.45;border-radius:12px!important}
+  #service #serviceForm input[type=file]{width:100%;min-height:58px;padding:12px!important;font-size:14px!important;border-radius:12px!important;background:#091321}
+  #service #serviceForm button[type=submit]{width:100%;min-height:56px;font-size:16px!important}
+  #service>.two>.card:nth-child(2) h2{margin-bottom:12px}
+  #service>.two>.card:nth-child(2) .itemline{align-items:center;gap:12px;padding:13px 0;min-height:58px}
+  #service>.two>.card:nth-child(2) .itemline>span:first-child{flex:1;min-width:0;font-size:15px;line-height:1.4}
+  #service>.two>.card:nth-child(2) .itemline .pill{flex:0 0 auto;white-space:nowrap;border-radius:999px;padding:7px 11px;font-size:12px;line-height:1.2}
+}
+
+</style></head><body><div class="toolbar"><button onclick="window.print()">⬇ Simpan PDF / Cetak</button><button class="secondary" onclick="setFormat('a4')">Nota A4</button><button class="secondary" onclick="setFormat('compact')">Nota Ringkas 80 mm</button></div>
+ <style id="pageSize">@page{size:A4;margin:0}
+/* V9.6.2.6: Service mobile layout; hanya tata letak, tanpa mengubah data atau handler. */
+@media(max-width:900px){
+  #service>.two{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  #service>.two>.card{width:100%;min-width:0;padding:18px!important}
+  #service #serviceForm{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  #service #serviceForm>div{grid-column:1/-1!important;min-width:0!important}
+  #service #serviceForm label{font-size:14px!important;line-height:1.4;margin-bottom:7px}
+  #service #serviceForm input:not([type=file]),#service #serviceForm select{width:100%;min-height:58px!important;padding:14px 15px!important;font-size:16px!important;border-radius:12px!important}
+  #service #serviceForm textarea{width:100%;min-height:112px!important;padding:14px 15px!important;font-size:16px!important;line-height:1.45;border-radius:12px!important}
+  #service #serviceForm input[type=file]{width:100%;min-height:58px;padding:12px!important;font-size:14px!important;border-radius:12px!important;background:#091321}
+  #service #serviceForm button[type=submit]{width:100%;min-height:56px;font-size:16px!important}
+  #service>.two>.card:nth-child(2) h2{margin-bottom:12px}
+  #service>.two>.card:nth-child(2) .itemline{align-items:center;gap:12px;padding:13px 0;min-height:58px}
+  #service>.two>.card:nth-child(2) .itemline>span:first-child{flex:1;min-width:0;font-size:15px;line-height:1.4}
+  #service>.two>.card:nth-child(2) .itemline .pill{flex:0 0 auto;white-space:nowrap;border-radius:999px;padding:7px 11px;font-size:12px;line-height:1.2}
+}
+
+</style><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp" alt="Logo Service Drone Kendari"><div class="brand"><h1>SERVICE DRONE KENDARI</h1><p>Kasir & Manajemen Service Drone</p><p class="contact">BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara</p><p class="contact">WhatsApp: 0811-4091-1550</p><p>Nota penerimaan, pemeriksaan, dan pengerjaan drone</p></div></div>
  <div class="doc-title"><h2>BUKTI SERVICE DRONE</h2><span class="tag">${esc(s.status)}</span></div>
  <div class="meta"><p><b>No. Service</b><br>${esc(s.id)}<br><b>Tanggal masuk</b><br>${esc(s.date)}</p><p><b>Garansi jasa</b><br>${days?days+' hari':'Tanpa garansi'}<br><b>Status pengerjaan</b><br>${esc(s.status)}<br><b>Status garansi</b><br>${esc(warrantyState)}</p></div>
  ${s.pickupAt?`<div class="box"><h3>Konfirmasi pengambilan unit</h3><p><b>Tanggal & jam diambil:</b> ${esc(new Date(s.pickupAt).toLocaleString('id-ID'))}<br><b>Diambil oleh:</b> ${esc(s.pickupBy||s.customer)}<br><b>Hubungan:</b> ${esc(s.pickupRelation||'Pemilik')}<br><b>WhatsApp pengambil:</b> ${esc(s.pickupPhone||'-')}<br><b>Pembayaran saat pengambilan:</b> ${rupiah(s.pickupPaid||0)} (${esc(s.pickupMethod||'-')})${s.pickupNote?'<br><b>Catatan:</b> '+esc(s.pickupNote):''}</p>${s.pickupSignature?'<p><b>Tanda tangan pengambil:</b><br><img style="max-width:240px;max-height:90px;border:1px solid #d8e0ea" src="'+s.pickupSignature+'"></p>':''}${s.pickupPhoto?'<p><b>Foto saat diserahkan:</b><br><img class="photo" src="'+s.pickupPhoto+'"></p>':''}</div>`:''}
@@ -394,7 +448,25 @@ function printHandover(i){
  const s=db.services.find(x=>x.id===i);if(!s||!s.pickupAt){alert('Bukti serah terima tersedia setelah pengambilan dikonfirmasi.');return}
  const days=s.warrantyDays===undefined?7:Number(s.warrantyDays||0),start=new Date(s.pickupAt),end=days>0?new Date(start):null;if(end)end.setDate(end.getDate()+days);
  const fmt=d=>d?d.toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'}):'-';
- const html=`<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bukti Serah Terima ${esc(s.id)}</title><style>*{box-sizing:border-box}body{font:14px Arial,sans-serif;color:#172033;margin:0;background:#eef2f7}.toolbar{position:sticky;top:0;background:#10213a;color:white;padding:12px;display:flex;gap:8px;justify-content:center}.toolbar button{border:0;border-radius:8px;padding:10px 14px;font-weight:700;background:#2563eb;color:white}.sheet{max-width:800px;margin:18px auto;background:#fff;padding:28px;box-shadow:0 4px 24px #0f172a22}.head{display:flex;align-items:center;gap:14px;border-bottom:3px solid #15345a;padding-bottom:14px}.logo{width:68px;height:68px;object-fit:contain}.head h1{font-size:20px;margin:0 0 4px;color:#102b4e}.head p{margin:3px 0;color:#526174}.title{margin:20px 0 8px;text-align:center;color:#102b4e}.box{border:1px solid #d8e0ea;border-radius:9px;padding:13px;margin-top:12px}.box h3{font-size:13px;color:#17385f;margin:0 0 8px;text-transform:uppercase}.box p{line-height:1.6;margin:4px 0}.signs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}.signs>div{text-align:center;min-height:130px}.signs img{max-width:100%;height:85px;object-fit:contain;display:block;margin:0 auto 6px}.line{border-top:1px solid #64748b;padding-top:7px;margin-top:5px}.photo{max-width:100%;max-height:280px;object-fit:contain}.foot{text-align:center;color:#64748b;border-top:1px solid #d8e0ea;padding-top:10px;margin-top:24px;font-size:11px}@media print{body{background:#fff}.toolbar{display:none}.sheet{margin:0;box-shadow:none;max-width:none;padding:18mm}}@media(max-width:600px){.sheet{margin:0;padding:18px}.signs{gap:12px}}</style></head><body><div class="toolbar"><button onclick="window.print()">Cetak / Simpan PDF</button><button onclick="window.close()">Tutup</button></div><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp"><div><h1>SERVICE DRONE KENDARI</h1><p>Kasir & Manajemen Service Drone</p><p>Bukti penyerahan unit kepada pemilik / wakil</p></div></div><h2 class="title">BUKTI SERAH TERIMA DRONE</h2><div class="box"><h3>Identitas service</h3><p><b>No. Service:</b> ${esc(s.id)}<br><b>Tanggal masuk:</b> ${esc(s.date)}<br><b>Pelanggan:</b> ${esc(s.customer)}<br><b>Drone:</b> ${esc(s.model)}<br><b>Nomor seri:</b> ${esc(s.serial||'-')}</p></div><div class="box"><h3>Data pengambilan</h3><p><b>Tanggal & jam:</b> ${fmt(start)}<br><b>Nama pengambil:</b> ${esc(s.pickupBy||s.customer)}<br><b>Hubungan dengan pemilik:</b> ${esc(s.pickupRelation||'Pemilik')}<br><b>WhatsApp pengambil:</b> ${esc(s.pickupPhone||'-')}<br><b>Pembayaran saat pengambilan:</b> ${rupiah(s.pickupPaid||0)}<br><b>Metode pembayaran:</b> ${esc(s.pickupMethod||'-')}<br><b>Catatan:</b> ${esc(s.pickupNote||'-')}</p></div><div class="box"><h3>Garansi jasa</h3><p><b>Masa garansi:</b> ${days?days+' hari':'Tanpa garansi'}<br><b>Mulai:</b> ${days?fmt(start):'-'}<br><b>Berakhir:</b> ${days?fmt(end):'-'}</p><p>Garansi berlaku untuk pekerjaan jasa yang tercantum pada nota. Tidak mencakup kerusakan baru, benturan, terkena air, kesalahan penggunaan, atau kerusakan di luar pekerjaan yang dilakukan.</p></div>${s.pickupPhoto?`<div class="box"><h3>Foto unit saat diserahkan</h3><img class="photo" src="${s.pickupPhoto}"></div>`:''}<div class="box"><h3>Pernyataan serah terima</h3><p>Unit drone beserta kondisi dan kelengkapannya telah diserahkan kepada pihak yang tercantum di atas. Pengambil menyatakan telah menerima unit dan memahami ketentuan garansi jasa.</p></div><div class="signs"><div>${s.pickupSignature?`<img src="${s.pickupSignature}" alt="Tanda tangan digital">`:''}<div class="line"><b>${esc(s.pickupBy||s.customer)}</b><br>Pengambil / Penerima</div></div><div style="padding-top:95px"><div class="line"><b>Service Drone Kendari</b><br>Penyerah / Teknisi</div></div></div><div class="foot">Dokumen ini dibuat dari catatan digital Service Drone Kendari • ${fmt(new Date())}</div></main></body></html>`;
+ const html=`<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bukti Serah Terima ${esc(s.id)}</title><style>*{box-sizing:border-box}body{font:14px Arial,sans-serif;color:#172033;margin:0;background:#eef2f7}.toolbar{position:sticky;top:0;background:#10213a;color:white;padding:12px;display:flex;gap:8px;justify-content:center}.toolbar button{border:0;border-radius:8px;padding:10px 14px;font-weight:700;background:#2563eb;color:white}.sheet{max-width:800px;margin:18px auto;background:#fff;padding:28px;box-shadow:0 4px 24px #0f172a22}.head{display:flex;align-items:center;gap:14px;border-bottom:3px solid #15345a;padding-bottom:14px}.logo{width:68px;height:68px;object-fit:contain}.head h1{font-size:20px;margin:0 0 4px;color:#102b4e}.head p{margin:3px 0;color:#526174}.title{margin:20px 0 8px;text-align:center;color:#102b4e}.box{border:1px solid #d8e0ea;border-radius:9px;padding:13px;margin-top:12px}.box h3{font-size:13px;color:#17385f;margin:0 0 8px;text-transform:uppercase}.box p{line-height:1.6;margin:4px 0}.signs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}.signs>div{text-align:center;min-height:130px}.signs img{max-width:100%;height:85px;object-fit:contain;display:block;margin:0 auto 6px}.line{border-top:1px solid #64748b;padding-top:7px;margin-top:5px}.photo{max-width:100%;max-height:280px;object-fit:contain}.foot{text-align:center;color:#64748b;border-top:1px solid #d8e0ea;padding-top:10px;margin-top:24px;font-size:11px}@media print{body{background:#fff}.toolbar{display:none}.sheet{margin:0;box-shadow:none;max-width:none;padding:18mm}}@media(max-width:600px){.sheet{margin:0;padding:18px}.signs{gap:12px}}
+/* V9.6.2.6: Service mobile layout; hanya tata letak, tanpa mengubah data atau handler. */
+@media(max-width:900px){
+  #service>.two{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  #service>.two>.card{width:100%;min-width:0;padding:18px!important}
+  #service #serviceForm{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  #service #serviceForm>div{grid-column:1/-1!important;min-width:0!important}
+  #service #serviceForm label{font-size:14px!important;line-height:1.4;margin-bottom:7px}
+  #service #serviceForm input:not([type=file]),#service #serviceForm select{width:100%;min-height:58px!important;padding:14px 15px!important;font-size:16px!important;border-radius:12px!important}
+  #service #serviceForm textarea{width:100%;min-height:112px!important;padding:14px 15px!important;font-size:16px!important;line-height:1.45;border-radius:12px!important}
+  #service #serviceForm input[type=file]{width:100%;min-height:58px;padding:12px!important;font-size:14px!important;border-radius:12px!important;background:#091321}
+  #service #serviceForm button[type=submit]{width:100%;min-height:56px;font-size:16px!important}
+  #service>.two>.card:nth-child(2) h2{margin-bottom:12px}
+  #service>.two>.card:nth-child(2) .itemline{align-items:center;gap:12px;padding:13px 0;min-height:58px}
+  #service>.two>.card:nth-child(2) .itemline>span:first-child{flex:1;min-width:0;font-size:15px;line-height:1.4}
+  #service>.two>.card:nth-child(2) .itemline .pill{flex:0 0 auto;white-space:nowrap;border-radius:999px;padding:7px 11px;font-size:12px;line-height:1.2}
+}
+
+</style></head><body><div class="toolbar"><button onclick="window.print()">Cetak / Simpan PDF</button><button onclick="window.close()">Tutup</button></div><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp"><div><h1>SERVICE DRONE KENDARI</h1><p>Kasir & Manajemen Service Drone</p><p>Bukti penyerahan unit kepada pemilik / wakil</p></div></div><h2 class="title">BUKTI SERAH TERIMA DRONE</h2><div class="box"><h3>Identitas service</h3><p><b>No. Service:</b> ${esc(s.id)}<br><b>Tanggal masuk:</b> ${esc(s.date)}<br><b>Pelanggan:</b> ${esc(s.customer)}<br><b>Drone:</b> ${esc(s.model)}<br><b>Nomor seri:</b> ${esc(s.serial||'-')}</p></div><div class="box"><h3>Data pengambilan</h3><p><b>Tanggal & jam:</b> ${fmt(start)}<br><b>Nama pengambil:</b> ${esc(s.pickupBy||s.customer)}<br><b>Hubungan dengan pemilik:</b> ${esc(s.pickupRelation||'Pemilik')}<br><b>WhatsApp pengambil:</b> ${esc(s.pickupPhone||'-')}<br><b>Pembayaran saat pengambilan:</b> ${rupiah(s.pickupPaid||0)}<br><b>Metode pembayaran:</b> ${esc(s.pickupMethod||'-')}<br><b>Catatan:</b> ${esc(s.pickupNote||'-')}</p></div><div class="box"><h3>Garansi jasa</h3><p><b>Masa garansi:</b> ${days?days+' hari':'Tanpa garansi'}<br><b>Mulai:</b> ${days?fmt(start):'-'}<br><b>Berakhir:</b> ${days?fmt(end):'-'}</p><p>Garansi berlaku untuk pekerjaan jasa yang tercantum pada nota. Tidak mencakup kerusakan baru, benturan, terkena air, kesalahan penggunaan, atau kerusakan di luar pekerjaan yang dilakukan.</p></div>${s.pickupPhoto?`<div class="box"><h3>Foto unit saat diserahkan</h3><img class="photo" src="${s.pickupPhoto}"></div>`:''}<div class="box"><h3>Pernyataan serah terima</h3><p>Unit drone beserta kondisi dan kelengkapannya telah diserahkan kepada pihak yang tercantum di atas. Pengambil menyatakan telah menerima unit dan memahami ketentuan garansi jasa.</p></div><div class="signs"><div>${s.pickupSignature?`<img src="${s.pickupSignature}" alt="Tanda tangan digital">`:''}<div class="line"><b>${esc(s.pickupBy||s.customer)}</b><br>Pengambil / Penerima</div></div><div style="padding-top:95px"><div class="line"><b>Service Drone Kendari</b><br>Penyerah / Teknisi</div></div></div><div class="foot">Dokumen ini dibuat dari catatan digital Service Drone Kendari • ${fmt(new Date())}</div></main></body></html>`;
  const w=window.open('','_blank');if(!w){alert('Popup diblokir. Izinkan pop-up, lalu tekan Bukti Serah Terima kembali.');return}w.document.open();w.document.write(html);w.document.close();
 }
 function exportData(){let payload={app:'Service Drone Kendari',version:9.6,exported_at:new Date().toISOString(),data:db};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-service-drone-kendari-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
