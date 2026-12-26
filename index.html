@@ -273,7 +273,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.20 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.21 Nota Service KDI</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" onerror="window.pdfLibraryFailed=true"></script>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';x.repairPhotos ||= [];if(x.showRepairPhotos===undefined)x.showRepairPhotos=true;});let servicePhotoData='',repairPhotoData='',repairPhotosData=[],pickupPhotoData='',pickupPersonPhotoData='',pickupSignatureData='',signatureDrawing=false;
@@ -599,13 +599,27 @@ function invoiceOpenWhatsApp(){const n=invoiceWaNumber();if(!n){alert("Nomor Wha
 async function invoiceMakePDF(){const sheet=document.querySelector(".sheet");if(!sheet)throw new Error("Isi invoice tidak ditemukan.");if(typeof window.html2pdf!=="function")throw new Error("Pustaka PDF belum termuat. Gunakan Cetak untuk menyimpan sebagai PDF.");const name=(document.title||"Invoice-Service-Drone")+".pdf";const blob=await window.html2pdf().set({margin:8,image:{type:"jpeg",quality:.96},html2canvas:{scale:1.5,useCORS:true,backgroundColor:"#fff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"]}}).from(sheet).outputPdf("blob");if(!blob||blob.size<500)throw new Error("File PDF kosong atau gagal dibuat.");return new File([blob],name,{type:"application/pdf"});}
 async function invoiceSavePDF(){try{const file=await invoiceMakePDF();if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Invoice Service Drone Kendari"});}else{const u=URL.createObjectURL(file),a=document.createElement("a");a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000);alert("PDF berhasil dibuat. Periksa Unduhan atau pilih Bagikan untuk menyimpan.");}}catch(e){if(e.name!=="AbortError"){alert((e.message||"PDF gagal dibuat.")+" Membuka menu cetak sebagai alternatif.");window.print();}}}
 async function invoiceShareWhatsApp(){try{const file=await invoiceMakePDF();if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Invoice Service Drone Kendari",text:invoiceMessage});return;}const u=URL.createObjectURL(file),a=document.createElement("a");a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000);alert("PDF sudah diunduh. Setelah WhatsApp terbuka, lampirkan PDF dari folder Unduhan.");invoiceOpenWhatsApp();}catch(e){if(e.name!=="AbortError"){alert("PDF tidak dapat dilampirkan otomatis. WhatsApp akan dibuka dengan pesan tagihan; Anda dapat melampirkan PDF setelah menyimpannya.");invoiceOpenWhatsApp();}}}
-function closeInvoice(){try{window.close();}catch(e){}setTimeout(()=>{if(!window.closed){if(history.length>1)history.back();else if(document.referrer)location.href=document.referrer;else alert("Gunakan tombol kembali pada browser untuk kembali ke aplikasi.");}},250);}
+function closeInvoice(){try{if(window.parent&&window.parent!==window){const overlay=window.parent.document.getElementById("invoiceInAppOverlay");if(overlay){overlay.remove();return;}}}catch(e){}try{window.close();}catch(e){}setTimeout(()=>{if(!window.closed){if(history.length>1)history.back();else if(document.referrer)location.href=document.referrer;else alert("Gunakan tombol kembali pada browser untuk kembali ke aplikasi.");}},250);}
 <\/script></body></html>';
- let win=null;try{win=window.open("about:blank","_blank");}catch(e){}
- if(win){try{win.document.open();win.document.write(doc);win.document.close();win.focus();return;}catch(e){try{win.close()}catch(_){}}}
- // iPhone/iPad PWA sering menolak window.open; buka invoice pada tab yang sama agar tombol tetap bekerja.
- try{const invoiceUrl=URL.createObjectURL(new Blob([doc],{type:"text/html;charset=utf-8"}));window.location.assign(invoiceUrl);}
- catch(e){alert("Invoice tidak dapat dibuka. Silakan izinkan pop-up atau buka aplikasi melalui Safari.");}
+ // Tampilkan invoice di dalam aplikasi (tanpa window.open / pop-up).
+ // Cara ini kompatibel dengan Safari dan mode Home Screen/PWA di iPhone.
+ try{
+  const oldOverlay=document.getElementById("invoiceInAppOverlay");
+  if(oldOverlay)oldOverlay.remove();
+  const overlay=document.createElement("div");
+  overlay.id="invoiceInAppOverlay";
+  overlay.style.cssText="position:fixed;inset:0;z-index:2147483000;background:#fff;width:100%;height:100%;height:100dvh;";
+  const frame=document.createElement("iframe");
+  frame.title="Invoice Service Drone Kendari";
+  frame.setAttribute("allow","clipboard-write; web-share");
+  frame.style.cssText="display:block;border:0;width:100%;height:100%;background:#fff;";
+  overlay.appendChild(frame);
+  document.body.appendChild(overlay);
+  frame.srcdoc=doc;
+ }catch(e){
+  console.error("Gagal membuka invoice:",e);
+  alert("Invoice gagal dibuka: "+(e.message||e));
+ }
 }
 
 async function saveInvoiceFromPopup(popup){
