@@ -273,7 +273,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.19 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.20 Nota Service KDI</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" onerror="window.pdfLibraryFailed=true"></script>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';x.repairPhotos ||= [];if(x.showRepairPhotos===undefined)x.showRepairPhotos=true;});let servicePhotoData='',repairPhotoData='',repairPhotosData=[],pickupPhotoData='',pickupPersonPhotoData='',pickupSignatureData='',signatureDrawing=false;
