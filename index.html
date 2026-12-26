@@ -273,7 +273,8 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.17 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18 Nota Service KDI</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" onerror="window.pdfLibraryFailed=true"></script>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';x.repairPhotos ||= [];if(x.showRepairPhotos===undefined)x.showRepairPhotos=true;});let servicePhotoData='',repairPhotoData='',repairPhotosData=[],pickupPhotoData='',pickupPersonPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -595,7 +596,7 @@ function createInvoice(){
 
 async function saveInvoiceFromPopup(popup){
  try{
-  if(typeof window.html2pdf!=="function")throw new Error("Pustaka PDF belum termuat. Periksa koneksi internet lalu coba lagi.");
+  if(typeof window.html2pdf!=="function"){popup.focus();popup.print();return;}
   const sheet=popup.document.querySelector(".sheet");
   if(!sheet)throw new Error("Isi invoice tidak ditemukan.");
   const filename=(popup.document.title||"Invoice Service Drone")+".pdf";
@@ -613,7 +614,7 @@ async function saveInvoiceFromPopup(popup){
 }
 async function shareInvoiceFromPopup(popup){
  try{
-  if(typeof window.html2pdf!=="function")throw new Error("Pustaka PDF belum termuat. Periksa koneksi internet lalu coba lagi.");
+  if(typeof window.html2pdf!=="function"){const customer=(popup.document.querySelector(".sheet")?.innerText.match(/DITAGIHKAN KEPADA\\s*([\\s\\S]*?)\\s*WhatsApp:/i)||[])[1]||"pelanggan";window.open("https://wa.me/?text="+encodeURIComponent("Halo "+customer.trim()+", berikut invoice tagihan service drone Anda. Terima kasih - Service Drone Kendari."),"_blank");alert("Pustaka PDF belum termuat. Simpan invoice melalui Cetak / Simpan PDF, lalu lampirkan file PDF di WhatsApp.");return;}
   const sheet=popup.document.querySelector(".sheet");
   if(!sheet)throw new Error("Isi invoice tidak ditemukan.");
   const customer=(sheet.innerText.match(/DITAGIHKAN KEPADA\\s*([\\s\\S]*?)\\s*WhatsApp:/i)||[])[1]||"pelanggan";
