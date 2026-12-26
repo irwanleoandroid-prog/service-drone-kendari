@@ -601,7 +601,11 @@ async function invoiceSavePDF(){try{const file=await invoiceMakePDF();if(navigat
 async function invoiceShareWhatsApp(){try{const file=await invoiceMakePDF();if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Invoice Service Drone Kendari",text:invoiceMessage});return;}const u=URL.createObjectURL(file),a=document.createElement("a");a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000);alert("PDF sudah diunduh. Setelah WhatsApp terbuka, lampirkan PDF dari folder Unduhan.");invoiceOpenWhatsApp();}catch(e){if(e.name!=="AbortError"){alert("PDF tidak dapat dilampirkan otomatis. WhatsApp akan dibuka dengan pesan tagihan; Anda dapat melampirkan PDF setelah menyimpannya.");invoiceOpenWhatsApp();}}}
 function closeInvoice(){try{window.close();}catch(e){}setTimeout(()=>{if(!window.closed){if(history.length>1)history.back();else if(document.referrer)location.href=document.referrer;else alert("Gunakan tombol kembali pada browser untuk kembali ke aplikasi.");}},250);}
 <\/script></body></html>';
- const win=window.open("","_blank");if(!win){alert("Pop-up diblokir. Izinkan pop-up untuk membuka invoice.");return}win.document.open();win.document.write(doc);win.document.close();
+ let win=null;try{win=window.open("about:blank","_blank");}catch(e){}
+ if(win){try{win.document.open();win.document.write(doc);win.document.close();win.focus();return;}catch(e){try{win.close()}catch(_){}}}
+ // iPhone/iPad PWA sering menolak window.open; buka invoice pada tab yang sama agar tombol tetap bekerja.
+ try{const invoiceUrl=URL.createObjectURL(new Blob([doc],{type:"text/html;charset=utf-8"}));window.location.assign(invoiceUrl);}
+ catch(e){alert("Invoice tidak dapat dibuka. Silakan izinkan pop-up atau buka aplikasi melalui Safari.");}
 }
 
 async function saveInvoiceFromPopup(popup){
