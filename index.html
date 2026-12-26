@@ -587,10 +587,60 @@ function initNotaExtraControls(){const store=stampStore(),serviceId=document.bod
 function createInvoice(){
  const s=window.__serviceRecord;if(!s){alert("Data service tidak tersedia untuk membuat invoice.");return}
  const total=Math.max(0,Number(s.estimate||0)),dp=Math.max(0,Number(s.dp||0)),paidPickup=Math.max(0,Number(s.pickupPaid||0)),balance=Math.max(0,total-dp-paidPickup);
- const logo=new URL("logo-service-drone.webp",window.location.href).href,today=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"}),invoiceNo="INV-"+String(s.id||"SERVICE").replace(/[^A-Za-z0-9-]/g,"-");
- const esc=v=>escapeHTML(v==null?"":String(v));const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
- const doc='<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invoice '+esc(invoiceNo)+'</title><style>*{box-sizing:border-box}body{font:14px Arial,sans-serif;color:#172033;background:#eef2f7;margin:0}.toolbar{position:sticky;top:0;background:#10213a;padding:12px;text-align:center}.toolbar button{border:0;border-radius:8px;background:#2563eb;color:white;padding:11px 18px;font-weight:700}.sheet{max-width:800px;margin:20px auto;background:white;padding:34px;border-top:7px solid #d5a62e;box-shadow:0 4px 24px #0f172a22}.head{display:flex;align-items:center;gap:18px;background:#15385f;color:white;padding:20px;border:1px solid #d5a62e;border-radius:10px}.head img{width:82px;height:82px;object-fit:contain;background:white;border-radius:50%;padding:4px}.head h1{font-size:22px;margin:0 0 6px}.head p{margin:4px 0;line-height:1.45}.title{display:flex;justify-content:space-between;align-items:center;margin:25px 0 16px;border-bottom:2px solid #d5a62e;padding-bottom:12px}.title h2{margin:0;color:#15385f;letter-spacing:1px}.tag{background:#e8f0ff;color:#15385f;padding:8px 13px;border-radius:20px;font-weight:700}.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f1f6fc;border:1px solid #d7e1ee;border-radius:10px;padding:16px}.meta p{margin:5px 0;line-height:1.6}.box{border:1px solid #d7e1ee;border-radius:10px;padding:16px;margin-top:16px}.box h3{margin:0 0 10px;color:#15385f;font-size:14px;text-transform:uppercase}.details{width:100%;border-collapse:collapse;margin-top:8px}.details th,.details td{padding:12px;border-bottom:1px solid #e2e8f0;text-align:left}.details th{background:#f1f6fc;color:#15385f}.details td:last-child,.details th:last-child{text-align:right}.totals{margin:14px 0 0 auto;max-width:360px}.totals div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0}.totals .due{font-size:19px;font-weight:800;color:#15385f;border-top:2px solid #d5a62e;margin-top:6px;padding-top:12px}.bank{background:#f8fafc}.foot{text-align:center;color:#64748b;border-top:1px solid #d7e1ee;margin-top:28px;padding-top:14px;font-size:12px;line-height:1.6}@media print{body{background:white}.toolbar{display:none}.sheet{margin:0;box-shadow:none;max-width:none}}@media(max-width:520px){.sheet{margin:0;padding:18px}.head{gap:10px;padding:14px}.head img{width:62px;height:62px}.head h1{font-size:17px}.meta{grid-template-columns:1fr}.title h2{font-size:20px}}</style></head><body><div class="toolbar"><button onclick="parent.saveInvoiceFromPopup(window)">⬇ Cetak / Simpan PDF</button> <button onclick="parent.shareInvoiceFromPopup(window)">WhatsApp Pelanggan</button> <button onclick="parent.closeInvoiceFrame()">✕ Tutup Invoice</button></div><main class="sheet"><header class="head"><img src="'+logo+'" alt="Logo Service Drone Kendari"><div><h1>SERVICE DRONE KENDARI</h1><p>Kasir &amp; Manajemen Service Drone</p><p>BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara</p><p><b>WhatsApp:</b> 0811-4091-1550</p></div></header><div class="title"><h2>INVOICE / TAGIHAN</h2><span class="tag">'+(balance===0?'LUNAS':'BELUM LUNAS')+'</span></div><section class="meta"><p><b>No. Invoice</b><br>'+esc(invoiceNo)+'<br><b>Tanggal invoice</b><br>'+today+'</p><p><b>No. Service</b><br>'+esc(s.id)+'<br><b>Status service</b><br>'+esc(s.status)+'</p></section><section class="box"><h3>Ditagihkan kepada</h3><p><b>'+esc(s.customer)+'</b><br>WhatsApp: '+esc(s.phone||'-')+'<br>Drone: '+esc(s.model)+'<br>Nomor seri: '+esc(s.serial||'-')+'</p></section><section class="box"><h3>Rincian tagihan</h3><table class="details"><thead><tr><th>Deskripsi</th><th>Jumlah</th></tr></thead><tbody><tr><td>Jasa service / perbaikan drone<br><small>'+esc(s.problem||'Pekerjaan service')+'</small></td><td>'+money(total)+'</td></tr></tbody></table><div class="totals"><div><span>Total tagihan</span><b>'+money(total)+'</b></div><div><span>DP diterima</span><b>'+money(dp)+'</b></div><div><span>Pembayaran saat pengambilan</span><b>'+money(paidPickup)+'</b></div><div class="due"><span>Sisa pembayaran</span><span>'+money(balance)+'</span></div></div></section><section class="box bank"><h3>Informasi pembayaran</h3><p><b>Bank:</b> BCA<br><b>No. rekening:</b> 7910480345<br><b>Atas nama:</b> Irwan S.Kom</p><small>Mohon cantumkan nomor service pada keterangan transfer dan kirim bukti pembayaran melalui WhatsApp.</small></section><div class="foot"><b>Terima kasih telah mempercayakan service drone Anda kepada kami.</b><br>SERVICE DRONE KENDARI • WhatsApp 0811-4091-1550</div></main></body></html>';
- // Tampilkan invoice di dalam aplikasi agar tetap berfungsi pada PWA iPhone
+ const logo=new URL("logo-service-drone.webp",window.location.href).href;
+ const today=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"2-digit",year:"numeric"});
+ const invoiceNo="INV-"+String(s.id||"SERVICE").replace(/[^A-Za-z0-9-]/g,"-");
+ const esc=v=>escapeHTML(v==null?"":String(v));
+ const money=n=>"Rp "+Number(n||0).toLocaleString("id-ID");
+ const doc=`<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tagihan ${esc(invoiceNo)}</title>
+ <style>
+ *{box-sizing:border-box}
+ body{margin:0;background:#eaf4f3;color:#28343a;font:14px Arial,Helvetica,sans-serif}
+ .toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:12px;background:#10213a}
+ .toolbar button{border:0;border-radius:9px;padding:11px 16px;background:#2563eb;color:#fff;font-weight:700;font-size:14px}
+ .toolbar button:last-child{background:#475569}
+ .sheet{position:relative;isolation:isolate;overflow:hidden;max-width:900px;min-height:1120px;margin:18px auto;padding:42px 48px;background:linear-gradient(135deg,#f2fbf9 0%,#dcefed 36%,#f8fbfa 72%,#e5f1ef 100%);box-shadow:0 5px 22px #17385f20}
+ .sheet:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 0% 75%,rgba(83,163,184,.22),transparent 42%),radial-gradient(ellipse at 95% 8%,rgba(110,190,181,.2),transparent 38%),linear-gradient(145deg,transparent 55%,rgba(255,255,255,.58));}
+ .head{display:grid;grid-template-columns:142px minmax(0,1fr) auto;gap:18px;align-items:start;padding:8px 4px 22px;border-bottom:1px solid #9db8b5}
+ .head img{display:block;width:118px;height:118px;max-width:118px;max-height:118px;object-fit:contain;object-position:center;border-radius:50%;background:#fff;padding:4px}
+ .brand h1{font-size:21px;line-height:1.25;margin:0 0 9px;color:#26363b}
+ .brand p{margin:3px 0;line-height:1.45;font-size:14px;overflow-wrap:anywhere}
+ .docname{font-size:36px;font-weight:800;line-height:1;color:#111827;padding-top:8px}
+ .info{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:24px 0 28px}
+ .recipient b,.invoice-meta b{display:block;font-size:16px;margin-bottom:7px}
+ .recipient .customer{font-size:17px;font-weight:700}
+ .invoice-meta{display:grid;grid-template-columns:1fr auto;gap:7px 14px;align-content:start}
+ .invoice-meta strong{font-size:15px}
+ .invoice-meta span{text-align:right}
+ table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.84)}
+ thead{background:#101010;color:#fff}
+ th{font-size:15px;text-align:left;padding:15px 11px}
+ td{padding:16px 11px;border:1px solid #cbd5d6;vertical-align:middle}
+ th:nth-child(2),td:nth-child(2){text-align:center;width:80px}
+ th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){text-align:right}
+ td small{display:block;margin-top:5px;color:#58666b;line-height:1.4}
+ .bottom{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+ .payment h3{margin:0 0 10px;font-size:16px}
+ .payment p{margin:4px 0;line-height:1.5}
+ .summary .subtotal{display:flex;justify-content:space-between;padding:3px 8px 13px;font-weight:700}
+ .summary .total{display:flex;justify-content:space-between;align-items:center;padding:15px 12px;background:#101010;color:white;font-size:20px;font-weight:800}
+ .summary .paid{padding:8px 2px 0;font-size:14px}
+ .stamp{position:absolute;right:11%;bottom:65px;width:180px;height:100px;border:2px solid rgba(31,145,174,.45);border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;transform:rotate(-7deg);color:#238ba5;background:rgba(255,255,255,.18);font-weight:800;letter-spacing:2px;text-align:center}
+ .stamp strong{font-size:20px}
+ .stamp span{font-size:13px;margin-top:4px}
+ .foot{position:absolute;left:48px;right:48px;bottom:24px;text-align:center;border-top:1px solid #a9c1be;padding-top:10px;color:#5c6d70;font-size:11px}
+ @media(max-width:650px){.sheet{margin:0;min-height:1050px;padding:24px 18px 150px}.head{grid-template-columns:74px minmax(0,1fr);gap:12px;padding-bottom:16px}.head img{width:70px;height:70px;max-width:70px;max-height:70px}.brand h1{font-size:15px}.brand p{font-size:11px}.docname{grid-column:2;grid-row:1;font-size:26px;text-align:right;align-self:start}.info{gap:14px;grid-template-columns:1fr 1fr;margin:20px 0}.recipient b,.invoice-meta b{font-size:13px}.recipient .customer{font-size:13px}.invoice-meta{font-size:12px;gap:6px}.invoice-meta strong{font-size:12px}th{font-size:12px;padding:10px 6px}td{font-size:11px;padding:12px 6px}th:nth-child(2),td:nth-child(2){width:48px}.bottom{grid-template-columns:1fr;gap:15px}.summary .total{font-size:17px}.stamp{right:10%;bottom:62px;width:145px;height:78px}.stamp strong{font-size:16px}.stamp span{font-size:11px}.foot{left:18px;right:18px;font-size:10px}}
+ @media print{body{background:#fff}.toolbar{display:none}.sheet{margin:0;max-width:none;min-height:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:A4;margin:0}}
+ </style></head><body>
+ <div class="toolbar"><button onclick="parent.saveInvoiceFromPopup(window)">⬇ Cetak / Simpan PDF</button><button onclick="parent.shareInvoiceFromPopup(window)">WhatsApp Pelanggan</button><button onclick="parent.closeInvoiceFrame()">✕ Tutup Invoice</button></div>
+ <main class="sheet">
+  <header class="head"><img src="${logo}" alt="Logo Service Drone Kendari"><div class="brand"><h1>Service Drone &amp; Penyewaan Drone Kendari</h1><p>BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara</p><p>WhatsApp: 0811-4091-1550</p><p>servicekendari@gmail.com</p></div><div class="docname">Tagihan</div></header>
+  <section class="info"><div class="recipient"><b>KEPADA</b><div class="customer">${esc(s.customer)}</div><div>${esc(s.phone||"")}</div></div><div class="invoice-meta"><strong>NO. FAKTUR</strong><span>${esc(invoiceNo)}</span><strong>TANGGAL</strong><span>${today}</span><strong>NO. SERVICE</strong><span>${esc(s.id)}</span></div></section>
+  <table><thead><tr><th>Deskripsi</th><th>Kuantitas</th><th>Harga</th><th>Jumlah</th></tr></thead><tbody><tr><td><b>Jasa service / perbaikan drone</b><small>${esc(s.problem||"Pekerjaan service drone")}</small></td><td>1</td><td>${money(total)}</td><td><b>${money(total)}</b></td></tr></tbody></table>
+  <section class="bottom"><div class="payment"><h3>Cara Pembayaran</h3><p><b>BANK BCA, AN IRWAN S.KOM</b></p><p>7910480345</p><p style="margin-top:12px">Status: ${balance===0?"LUNAS":"BELUM LUNAS"}</p></div><div class="summary"><div class="subtotal"><span>Subtotal</span><span>${money(total)}</span></div><div class="total"><span>Total</span><span>${money(total)}</span></div><div class="paid">*DP diterima ${money(dp)}<br>*Pembayaran saat pengambilan ${money(paidPickup)}<br><b>Sisa tagihan ${money(balance)}</b></div></div></section>
+  <div class="stamp"><strong>IRWAN LEO</strong><span>DRONE KENDARI</span></div>
+  <div class="foot">Terima kasih telah mempercayakan service drone Anda kepada kami • Service Drone Kendari • WhatsApp 0811-4091-1550</div>
+ </main></body></html>`;
  const existing=document.getElementById("invoiceInAppOverlay");if(existing)existing.remove();
  const overlay=document.createElement("div");overlay.id="invoiceInAppOverlay";
  overlay.style.cssText="position:fixed;inset:0;z-index:2147483000;background:rgba(8,18,32,.78);display:flex;align-items:stretch;justify-content:center;padding:0";
@@ -600,7 +650,6 @@ function createInvoice(){
  window.closeInvoiceFrame=function(){const el=document.getElementById("invoiceInAppOverlay");if(el)el.remove()};
  frame.srcdoc=doc;
 }
-
 async function saveInvoiceFromPopup(popup){
  try{
   if(typeof window.html2pdf!=="function")throw new Error("Pustaka PDF belum termuat. Periksa koneksi internet lalu coba lagi.");
