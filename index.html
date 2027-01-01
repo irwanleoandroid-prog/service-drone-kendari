@@ -302,7 +302,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.10 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.11 Nota Service KDI</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';x.repairPhotos ||= [];if(x.showRepairPhotos===undefined)x.showRepairPhotos=true;});let servicePhotoData=[],repairPhotoData='',repairPhotosData=[],pickupPhotoData='',pickupPersonPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -703,7 +703,38 @@ function printService(i){
   #serviceTable .service-cards { display: none !important; }
 }
 
-.pickup-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin-top:10px}.pickup-photo-item{min-width:0}.pickup-photo-item>b,.pickup-photo-item h3{display:block;margin:0 0 7px;font-size:12px}.pickup-photo-item .photo{display:block;width:100%;max-width:100%;height:190px;max-height:190px;object-fit:contain;border:1px solid #d8e0ea;border-radius:8px;padding:4px;background:#f8fafc}@media(max-width:420px){.pickup-photo-grid{gap:7px}.pickup-photo-item .photo{height:150px;max-height:150px}}</style><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp" alt="Logo Service Drone Kendari"><div class="brand"><h1>SERVICE DRONE KENDARI</h1><p>Kasir & Manajemen Service Drone</p><p class="contact">BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara</p><p class="contact">WhatsApp: 0811-4091-1550</p><p class="contact" id="bankDetailsBlock"><b>Rekening BCA:</b> 7910480345<br><b>Atas nama:</b> Irwan S.Kom</p><p>Nota penerimaan, pemeriksaan, dan pengerjaan drone</p></div></div>
+.pickup-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin-top:10px}.pickup-photo-item{min-width:0}.pickup-photo-item>b,.pickup-photo-item h3{display:block;margin:0 0 7px;font-size:12px}.pickup-photo-item .photo{display:block;width:100%;max-width:100%;height:190px;max-height:190px;object-fit:contain;border:1px solid #d8e0ea;border-radius:8px;padding:4px;background:#f8fafc}@media(max-width:420px){.pickup-photo-grid{gap:7px}.pickup-photo-item .photo{height:150px;max-height:150px}}
+/* V9.6.3.18.7.11: compact A4 single-page service note */
+.sheet.onepage-compact{max-width:none!important;box-sizing:border-box!important;background:#fff!important}
+.sheet.onepage-compact .head{gap:9px!important;padding:8px 10px!important;margin-bottom:7px!important}
+.sheet.onepage-compact .head img{width:54px!important;height:54px!important;min-width:54px!important;max-width:54px!important;min-height:54px!important;max-height:54px!important}
+.sheet.onepage-compact .head h1{font-size:16px!important;margin:0 0 3px!important}
+.sheet.onepage-compact .head p{font-size:9px!important;line-height:1.2!important;margin:2px 0!important}
+.sheet.onepage-compact .doc-title{margin:7px 0 6px!important;padding:7px 9px!important}
+.sheet.onepage-compact .doc-title h2{font-size:14px!important}
+.sheet.onepage-compact .tag{font-size:9px!important;padding:4px 7px!important}
+.sheet.onepage-compact .meta{padding:7px!important;gap:5px 10px!important;font-size:9px!important}
+.sheet.onepage-compact .meta p{line-height:1.25!important;margin:2px 0!important}
+.sheet.onepage-compact .box{padding:7px!important;margin-top:6px!important;border-radius:6px!important}
+.sheet.onepage-compact .box h3{font-size:9px!important;margin:0 0 4px!important}
+.sheet.onepage-compact .box p{font-size:9px!important;line-height:1.25!important;margin:2px 0!important}
+.sheet.onepage-compact .cost td{padding:3px 4px!important;font-size:9px!important;line-height:1.2!important}
+.sheet.onepage-compact .grand{font-size:10px!important}
+.sheet.onepage-compact .photo{max-height:58px!important;padding:2px!important}
+.sheet.onepage-compact .photos{gap:5px!important}
+.sheet.onepage-compact .photo-wrap{width:31%!important}
+.sheet.onepage-compact .photo-wrap p{font-size:8px!important;margin:0 0 2px!important}
+.sheet.onepage-compact .pickup-photo-grid{gap:5px!important}
+.sheet.onepage-compact .pickup-photo-item .photo{height:58px!important;max-height:58px!important}
+.sheet.onepage-compact .pickup-photo-item h3{font-size:8px!important;margin-bottom:2px!important}
+.sheet.onepage-compact .history p{font-size:8px!important;line-height:1.2!important;padding-bottom:3px!important;margin:2px 0!important}
+.sheet.onepage-compact .qrrow{gap:7px!important;font-size:8px!important}
+.sheet.onepage-compact .qr{width:48px!important;height:48px!important}
+.sheet.onepage-compact .sign{gap:10px!important;margin-top:9px!important;font-size:8px!important}
+.sheet.onepage-compact .sign>div{min-height:48px!important}
+.sheet.onepage-compact .sign .stamp-image{height:42px!important;max-width:100px!important}
+.sheet.onepage-compact .foot{margin-top:7px!important;padding-top:5px!important;font-size:8px!important;line-height:1.25!important}
+</style><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp" alt="Logo Service Drone Kendari"><div class="brand"><h1>SERVICE DRONE KENDARI</h1><p>Kasir & Manajemen Service Drone</p><p class="contact">BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara</p><p class="contact">WhatsApp: 0811-4091-1550</p><p class="contact" id="bankDetailsBlock"><b>Rekening BCA:</b> 7910480345<br><b>Atas nama:</b> Irwan S.Kom</p><p>Nota penerimaan, pemeriksaan, dan pengerjaan drone</p></div></div>
  <div class="doc-title"><h2>BUKTI SERVICE DRONE</h2><span class="tag">${esc(s.status)}</span></div>
  <div class="meta"><p><b>No. Service</b><br>${esc(s.id)}<br><b>Tanggal masuk</b><br>${esc(s.date)}</p><p><b>Garansi jasa</b><br>${days?days+' hari':'Tanpa garansi'}<br><b>Status pengerjaan</b><br>${esc(s.status)}<br><b>Status garansi</b><br>${esc(warrantyState)}</p></div>
  ${s.pickupAt?`<div class="box"><h3>Konfirmasi pengambilan unit</h3><p><b>Tanggal & jam diambil:</b> ${esc(new Date(s.pickupAt).toLocaleString('id-ID'))}<br><b>Diambil oleh:</b> ${esc(s.pickupBy||s.customer)}<br><b>Hubungan:</b> ${esc(s.pickupRelation||'Pemilik')}<br><b>WhatsApp pengambil:</b> ${esc(s.pickupPhone||'-')}<br><b>Pembayaran saat pengambilan:</b> ${rupiah(s.pickupPaid||0)} (${esc(s.pickupMethod||'-')})${s.pickupNote?'<br><b>Catatan:</b> '+esc(s.pickupNote):''}</p>${(s.pickupPhoto||((s.pickupPersonPhoto||s.pickupByPhoto||s.pickupCustomerPhoto)&&s.showPickupPersonPhoto!==false))?'<div class="pickup-photo-grid">'+(s.pickupPhoto?'<div class="pickup-photo-item"><b>Foto drone saat diserahkan</b><img class="photo" src="'+s.pickupPhoto+'"></div>':'')+((s.pickupPersonPhoto||s.pickupByPhoto||s.pickupCustomerPhoto)&&s.showPickupPersonPhoto!==false?'<div class="pickup-photo-item"><b>Foto pelanggan / pengambil drone</b><img class="photo" src="'+(s.pickupPersonPhoto||s.pickupByPhoto||s.pickupCustomerPhoto)+'"></div>':'')+'</div>':''}</div>`:''}
@@ -799,7 +830,42 @@ async function shareInvoiceFromPopup(popup){
  }catch(e){if(e.name!=="AbortError")alert(e.message||"Gagal membagikan invoice.");}
 }
 
-function setFormat(mode){document.body.classList.toggle("compact",mode==="compact");document.getElementById("pageSize").textContent=mode==="compact"?"@page{size:80mm auto;margin:0}":"@page{size:A4;margin:0}"}
+function fitNotaPreview(){
+ const sheet=document.querySelector(".sheet");if(!sheet)return;
+ sheet.classList.add("onepage-compact");
+ sheet.style.maxWidth="none";sheet.style.minHeight="0";sheet.style.height="auto";
+ sheet.style.padding="22px";sheet.style.margin="0";
+ const vw=Math.max(300,Math.min(window.innerWidth-16,794));
+ let scale=Math.min(1,vw/794);
+ for(let i=0;i<4;i++){
+  sheet.style.width=(vw/scale)+"px";
+  const naturalH=Math.max(sheet.scrollHeight,1);
+  const next=Math.min(1,vw/Math.max(parseFloat(sheet.style.width)||794,1),(vw*1.4142)/naturalH);
+  if(Math.abs(next-scale)<0.005){scale=next;break}
+  scale=next;
+ }
+ sheet.style.width=(vw/scale)+"px";
+ const naturalH=Math.max(sheet.scrollHeight,1);
+ sheet.style.position="relative";sheet.style.left="50%";
+ sheet.style.transformOrigin="top center";
+ sheet.style.transform="translateX(-50%) scale("+scale+")";
+ sheet.style.marginBottom=(naturalH*scale-naturalH)+"px";
+ document.body.style.overflowX="hidden";
+}
+function resetNotaPreview(){
+ const sheet=document.querySelector(".sheet");if(!sheet)return;
+ sheet.classList.remove("onepage-compact");
+ ["width","maxWidth","minHeight","height","padding","margin","position","left","transformOrigin","transform","marginBottom"].forEach(k=>sheet.style[k]="");
+ document.body.style.overflowX="";
+}
+function setFormat(mode){
+ const compact=mode==="compact";
+ document.body.classList.toggle("compact",compact);
+ document.getElementById("pageSize").textContent=compact?"@page{size:80mm auto;margin:0}":"@page{size:A4;margin:0}";
+ if(compact)resetNotaPreview();else fitNotaPreview();
+}
+window.addEventListener("load",()=>{setTimeout(fitNotaPreview,250);});
+window.addEventListener("resize",()=>{if(!document.body.classList.contains("compact"))fitNotaPreview();});
 function closeNotaWindow(){
  try{window.close()}catch(e){}
  setTimeout(()=>{
@@ -832,8 +898,11 @@ async function buildOnePageNotaPDF(sheet){
  if(typeof window.html2pdf!=="function")throw new Error("Pustaka PDF belum termuat. Periksa koneksi internet lalu coba lagi.");
  const hadClass=sheet.classList.contains("pdf-one-page");
  const oldStyle=sheet.getAttribute("style");
- sheet.classList.add("pdf-one-page");
+ sheet.classList.add("pdf-one-page","onepage-compact");
  try{
+  sheet.style.position="static";sheet.style.left="auto";sheet.style.transform="none";
+  sheet.style.transformOrigin="initial";sheet.style.margin="0";sheet.style.marginBottom="0";
+  sheet.style.width="794px";sheet.style.maxWidth="none";sheet.style.minHeight="0";sheet.style.height="auto";sheet.style.padding="22px";
   const canvas=await window.html2pdf().set({html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:820}}).from(sheet).toCanvas().get("canvas");
   if(!canvas||!canvas.width||!canvas.height)throw new Error("Halaman nota tidak berhasil dirender.");
   const JsPDF=(window.jspdf&&window.jspdf.jsPDF)||window.jsPDF;
