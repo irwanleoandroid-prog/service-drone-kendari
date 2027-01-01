@@ -302,7 +302,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.15 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.16 Nota Service KDI</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';x.repairPhotos ||= [];if(x.showRepairPhotos===undefined)x.showRepairPhotos=true;});let servicePhotoData=[],repairPhotoData='',repairPhotosData=[],pickupPhotoData='',pickupPersonPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -737,6 +737,52 @@ function printService(i){
 
 
 
+
+/* V9.6.3.18.7.16: cleaner centered service identity header */
+.sheet.onepage-compact>.head{
+ display:grid!important;
+ grid-template-columns:62px minmax(0,1fr)!important;
+ align-items:center!important;
+ gap:15px!important;
+ padding:15px 20px!important;
+ min-height:126px!important;
+ background:linear-gradient(120deg,#102f55 0%,#245783 100%)!important;
+ border:1.5px solid #d5a62e!important;
+ border-radius:10px!important;
+}
+.sheet.onepage-compact>.head .brand{
+ min-width:0!important;
+ text-align:center!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+}
+.sheet.onepage-compact>.head img{
+ width:58px!important;height:58px!important;
+ min-width:58px!important;max-width:58px!important;
+ min-height:58px!important;max-height:58px!important;
+}
+.sheet.onepage-compact>.head h1{
+ width:100%!important;
+ margin:0 0 6px!important;
+ color:#fff!important;
+ text-align:center!important;
+ font-size:18px!important;
+ line-height:1.2!important;
+ letter-spacing:.45px!important;
+}
+.sheet.onepage-compact>.head p{
+ width:100%!important;
+ margin:2px 0!important;
+ color:#e7eff8!important;
+ text-align:center!important;
+ font-size:10px!important;
+ line-height:1.3!important;
+}
+.sheet.onepage-compact>.head .contact{
+ overflow-wrap:anywhere!important;
+}
 /* V9.6.3.18.7.15: readable preview width and stable two-column rows */
 .sheet.onepage-compact{
  width:750px!important;max-width:750px!important;
@@ -811,7 +857,7 @@ function printService(i){
 .sheet.onepage-compact .sign .stamp-image{height:44px!important;max-width:115px!important}
 .sheet.onepage-compact>.thankyou{font-size:10px!important;margin:3px 0!important}
 .sheet.onepage-compact .foot{margin-top:5px!important;padding-top:5px!important;font-size:9px!important;line-height:1.25!important}
-</style><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp" alt="Logo Service Drone Kendari"><div class="brand"><h1>SERVICE DRONE KENDARI</h1><p>Kasir & Manajemen Service Drone</p><p class="contact">BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara</p><p class="contact">WhatsApp: 0811-4091-1550</p><p class="contact" id="bankDetailsBlock"><b>Rekening BCA:</b> 7910480345<br><b>Atas nama:</b> Irwan S.Kom</p><p>Nota penerimaan, pemeriksaan, dan pengerjaan drone</p></div></div>
+</style><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp" alt="Logo Service Drone Kendari"><div class="brand"><h1>SERVICE DRONE KENDARI</h1><p class="contact">BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara</p><p class="contact">WhatsApp: 0811-4091-1550</p><p class="contact" id="bankDetailsBlock"><b>Rekening BCA:</b> 7910480345<br><b>Atas nama:</b> Irwan S.Kom</p><p>Nota penerimaan, pemeriksaan, dan pengerjaan drone</p></div></div>
  <div class="doc-title"><h2>BUKTI SERVICE DRONE</h2><span class="tag">${esc(s.status)}</span></div>
  <div class="meta"><p><b>No. Service</b><br>${esc(s.id)}<br><b>Tanggal masuk</b><br>${esc(s.date)}</p><p><b>Garansi jasa</b><br>${days?days+' hari':'Tanpa garansi'}<br><b>Status pengerjaan</b><br>${esc(s.status)}<br><b>Status garansi</b><br>${esc(warrantyState)}</p></div>
  ${s.pickupAt?`<div class="box"><h3>Konfirmasi pengambilan unit</h3><p><b>Tanggal & jam diambil:</b> ${esc(new Date(s.pickupAt).toLocaleString('id-ID'))}<br><b>Diambil oleh:</b> ${esc(s.pickupBy||s.customer)}<br><b>Hubungan:</b> ${esc(s.pickupRelation||'Pemilik')}<br><b>WhatsApp pengambil:</b> ${esc(s.pickupPhone||'-')}<br><b>Pembayaran saat pengambilan:</b> ${rupiah(s.pickupPaid||0)} (${esc(s.pickupMethod||'-')})${s.pickupNote?'<br><b>Catatan:</b> '+esc(s.pickupNote):''}</p>${(s.pickupPhoto||((s.pickupPersonPhoto||s.pickupByPhoto||s.pickupCustomerPhoto)&&s.showPickupPersonPhoto!==false))?'<div class="pickup-photo-grid">'+(s.pickupPhoto?'<div class="pickup-photo-item"><b>Foto drone saat diserahkan</b><img class="photo" src="'+s.pickupPhoto+'"></div>':'')+((s.pickupPersonPhoto||s.pickupByPhoto||s.pickupCustomerPhoto)&&s.showPickupPersonPhoto!==false?'<div class="pickup-photo-item"><b>Foto pelanggan / pengambil drone</b><img class="photo" src="'+(s.pickupPersonPhoto||s.pickupByPhoto||s.pickupCustomerPhoto)+'"></div>':'')+'</div>':''}</div>`:''}
