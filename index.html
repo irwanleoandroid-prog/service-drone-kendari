@@ -1037,44 +1037,64 @@ function createInvoice(){
  const win=window.open("","_blank");if(!win){alert("Pop-up diblokir. Izinkan pop-up untuk membuka invoice.");return}win.document.open();win.document.write(doc);win.document.close();
 }
 
+async function waitForInvoicePdfLibrary(popup){
+ const deadline=Date.now()+12000;
+ while(popup&&!popup.closed&&typeof popup.html2pdf!=="function"&&Date.now()<deadline){
+  await new Promise(resolve=>setTimeout(resolve,150));
+ }
+ if(!popup||popup.closed)throw new Error("Jendela invoice sudah tertutup.");
+ if(typeof popup.html2pdf!=="function")throw new Error("Pustaka PDF tidak berhasil dimuat. Pastikan internet aktif, lalu tutup dan buka kembali invoice.");
+ return popup.html2pdf;
+}
+async function buildInvoicePdf(popup){
+ const html2pdf=await waitForInvoicePdfLibrary(popup);
+ const sheet=popup.document.querySelector(".sheet");
+ if(!sheet)throw new Error("Isi invoice tidak ditemukan.");
+ // Capture only the invoice sheet; toolbar/buttons are excluded.
+ const filename=(popup.document.title||"Invoice-Service-Drone-Kendari").replace(/[\\/:*?"<>|]+/g,"-")+".pdf";
+ const options={
+  margin:0,
+  image:{type:"jpeg",quality:0.97},
+  html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:794},
+  jsPDF:{unit:"mm",format:"a4",orientation:"portrait",compress:true},
+  pagebreak:{mode:["avoid-all","css","legacy"]}
+ };
+ const worker=html2pdf().set(options).from(sheet).toPdf();
+ const pdf=await worker.get("pdf");
+ // Keep the approved one-page layout: fit the rendered invoice to one A4 page.
+ const pageCount=pdf.internal.getNumberOfPages();
+ if(pageCount>1){
+  const first=pdf.internal.pages[1];
+  for(let i=pageCount;i>=2;i--)pdf.deletePage(i);
+  // html2pdf has already paginated; regenerate at a single-page scale if needed.
+  const pageWidth=pdf.internal.pageSize.getWidth(),pageHeight=pdf.internal.pageSize.getHeight();
+  const canvas=await popup.html2canvas(sheet,{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:794});
+  const image=canvas.toDataURL("image/jpeg",0.97);
+  pdf.deletePage(1);
+  pdf.addPage("a4","portrait");
+  pdf.addImage(image,"JPEG",0,0,pageWidth,pageHeight,undefined,"FAST");
+ }
+ const blob=pdf.output("blob");
+ if(!blob||blob.size<500)throw new Error("PDF invoice kosong atau gagal dibuat.");
+ return {blob,filename};
+}
 async function saveInvoiceFromPopup(popup){
- try{
-  if(typeof window.html2pdf!=="function")throw new Error("Pustaka PDF belum termuat. Periksa koneksi internet lalu coba lagi.");
-  const sheet=popup.document.querySelector(".sheet");
-  if(!sheet)throw new Error("Isi invoice tidak ditemukan.");
-  const filename=(popup.document.title||"Invoice Service Drone")+".pdf";
-  const options={margin:0,filename:filename,image:{type:"jpeg",quality:.96},html2canvas:{scale:1.5,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"]}};
-  const blob=await window.html2pdf().set(options).from(sheet).outputPdf("blob");
-  if(!blob||blob.size<500)throw new Error("PDF invoice gagal dibuat.");
-  const file=new File([blob],filename,{type:"application/pdf"});
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-   await navigator.share({files:[file],title:"Invoice Service Drone Kendari"});
-  }else{
-   const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-   alert("PDF invoice berhasil dibuat. Periksa folder Unduhan untuk menyimpan atau mencetak.");
-  }
- }catch(e){if(e.name!=="AbortError")alert(e.message||"Gagal membuat PDF invoice.");}
+ return saveInvoicePDFFromPopup(popup);
 }
 async function saveInvoicePDFFromPopup(popup){
  const btn=popup&&popup.document?popup.document.querySelector(".toolbar button"):null;
  const original=btn?btn.textContent:"⬇ Cetak / Simpan PDF";
  try{
   if(btn){btn.disabled=true;btn.textContent="Menyiapkan PDF…";}
-  if(typeof window.html2pdf!=="function")throw new Error("Pustaka PDF belum termuat. Pastikan koneksi internet aktif, lalu buka kembali invoice.");
-  const sheet=popup.document.querySelector(".sheet");
-  if(!sheet)throw new Error("Isi invoice tidak ditemukan.");
-  const filename=(popup.document.title||"Invoice-Service-Drone-Kendari")+".pdf";
-  const options={margin:0,image:{type:"jpeg",quality:0.96},html2canvas:{scale:1.5,useCORS:true,backgroundColor:"#ffffff",logging:false},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"]}};
-  const blob=await window.html2pdf().set(options).from(sheet).outputPdf("blob");
-  if(!blob||blob.size<500)throw new Error("PDF invoice gagal dibuat.");
-  const file=new File([blob],filename,{type:"application/pdf"});
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-   await navigator.share({files:[file],title:"Invoice Service Drone Kendari",text:"Invoice tagihan Service Drone Kendari."});
+  const {blob,filename}=await buildInvoicePdf(popup);
+  const file=new popup.File([blob],filename,{type:"application/pdf"});
+  if(popup.navigator.share&&popup.navigator.canShare&&popup.navigator.canShare({files:[file]})){
+   await popup.navigator.share({files:[file],title:"Invoice Service Drone Kendari",text:"Invoice tagihan Service Drone Kendari."});
   }else{
-   const url=URL.createObjectURL(blob),a=popup.document.createElement("a");
+   const url=popup.URL.createObjectURL(blob),a=popup.document.createElement("a");
    a.href=url;a.download=filename;popup.document.body.appendChild(a);a.click();a.remove();
-   setTimeout(()=>URL.revokeObjectURL(url),60000);
-   alert("PDF invoice berhasil dibuat. Jika file tidak langsung tersimpan, pilih Unduh atau Simpan ke File dari browser.");
+   setTimeout(()=>popup.URL.revokeObjectURL(url),60000);
+   alert("PDF invoice berhasil dibuat. Periksa folder Unduhan atau pilih Simpan ke File.");
   }
  }catch(e){
   if(!e||e.name!=="AbortError")alert((e&&e.message)||"Gagal membuat PDF invoice.");
@@ -1084,24 +1104,21 @@ async function saveInvoicePDFFromPopup(popup){
 }
 async function shareInvoiceFromPopup(popup){
  try{
-  if(typeof window.html2pdf!=="function")throw new Error("Pustaka PDF belum termuat. Periksa koneksi internet lalu coba lagi.");
+  const {blob,filename}=await buildInvoicePdf(popup);
   const sheet=popup.document.querySelector(".sheet");
-  if(!sheet)throw new Error("Isi invoice tidak ditemukan.");
-  const customer=(sheet.innerText.match(/DITAGIHKAN KEPADA\\s*([\\s\\S]*?)\\s*WhatsApp:/i)||[])[1]||"pelanggan";
-  const filename=(popup.document.title||"Invoice Service Drone")+".pdf";
-  const options={margin:0,image:{type:"jpeg",quality:.96},html2canvas:{scale:1.5,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"]}};
-  const blob=await window.html2pdf().set(options).from(sheet).outputPdf("blob");
-  if(!blob||blob.size<500)throw new Error("PDF invoice gagal dibuat.");
-  const file=new File([blob],filename,{type:"application/pdf"});
+  const customer=(sheet.innerText.match(/DITAGIHKAN KEPADA\s*([\s\S]*?)\s*WhatsApp:/i)||[])[1]||"pelanggan";
   const message="Halo "+customer.trim()+", berikut invoice tagihan service drone Anda. Terima kasih - Service Drone Kendari.";
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-   await navigator.share({files:[file],title:"Invoice Service Drone Kendari",text:message});
+  const file=new popup.File([blob],filename,{type:"application/pdf"});
+  if(popup.navigator.share&&popup.navigator.canShare&&popup.navigator.canShare({files:[file]})){
+   await popup.navigator.share({files:[file],title:"Invoice Service Drone Kendari",text:message});
   }else{
-   const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-   window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+   const url=popup.URL.createObjectURL(blob),a=popup.document.createElement("a");
+   a.href=url;a.download=filename;popup.document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>popup.URL.revokeObjectURL(url),60000);
+   popup.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
    alert("PDF invoice sudah diunduh. Lampirkan file PDF tersebut di WhatsApp sebelum mengirim pesan.");
   }
- }catch(e){if(e.name!=="AbortError")alert(e.message||"Gagal membagikan invoice.");}
+ }catch(e){if(!e||e.name!=="AbortError")alert(e.message||"Gagal membagikan invoice.");}
 }
 
 function fitNotaPreview(){
