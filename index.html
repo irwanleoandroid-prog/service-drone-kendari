@@ -302,7 +302,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.14 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.15 Nota Service KDI</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';x.repairPhotos ||= [];if(x.showRepairPhotos===undefined)x.showRepairPhotos=true;});let servicePhotoData=[],repairPhotoData='',repairPhotosData=[],pickupPhotoData='',pickupPersonPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -736,6 +736,29 @@ function printService(i){
 .sheet.onepage-compact .foot{margin-top:7px!important;padding-top:5px!important;font-size:8px!important;line-height:1.25!important}
 
 
+
+/* V9.6.3.18.7.15: readable preview width and stable two-column rows */
+.sheet.onepage-compact{
+ width:750px!important;max-width:750px!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ align-items:start!important;
+}
+.sheet.onepage-compact>.head,
+.sheet.onepage-compact>.doc-title,
+.sheet.onepage-compact>.meta,
+.sheet.onepage-compact>.box.full,
+.sheet.onepage-compact>#repairDocumentation,
+.sheet.onepage-compact>.thankyou,
+.sheet.onepage-compact>.sign,
+.sheet.onepage-compact>.foot{grid-column:1/-1!important}
+.sheet.onepage-compact>.box.half{grid-column:span 1!important;width:100%!important;min-width:0!important}
+.sheet.onepage-compact>.box.history{grid-column:span 1!important;width:100%!important}
+.sheet.onepage-compact .photos{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.sheet.onepage-compact .photo-wrap{width:auto!important;min-width:0!important}
+.sheet.onepage-compact .photo{width:100%!important;height:76px!important;max-height:76px!important;object-fit:contain!important}
+.sheet.onepage-compact .sign{grid-template-columns:1fr 1fr!important;gap:24px!important;align-items:end!important}
+.sheet.onepage-compact .sign #companyStampImage{width:145px!important;height:62px!important;max-width:145px!important;object-fit:contain!important;object-position:center bottom!important;margin:0 auto 3px!important}
 /* V9.6.3.18.7.14: refined layout and stamp alignment */
 .sheet.onepage-compact{width:750px!important;max-width:750px!important}
 .sheet.onepage-compact>.box.half{align-self:stretch}
@@ -892,10 +915,8 @@ function fitNotaPreview(){
  let scale=Math.min(1,vw/750);
  for(let i=0;i<4;i++){
   sheet.style.width=(750)+"px";
-  const naturalH=Math.max(sheet.scrollHeight,1);
-  const next=Math.min(1,vw/Math.max(parseFloat(sheet.style.width)||794,1),(vw*1.4142)/naturalH);
-  if(Math.abs(next-scale)<0.005){scale=next;break}
-  scale=next;
+  const next=Math.min(1,vw/Math.max(parseFloat(sheet.style.width)||750,1));
+  scale=next;break;
  }
  sheet.style.width=(750)+"px";
  const naturalH=Math.max(sheet.scrollHeight,1);
