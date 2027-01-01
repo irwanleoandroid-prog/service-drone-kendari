@@ -302,7 +302,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.17 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.18 Nota Service KDI</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';x.repairPhotos ||= [];if(x.showRepairPhotos===undefined)x.showRepairPhotos=true;});let servicePhotoData=[],repairPhotoData='',repairPhotosData=[],pickupPhotoData='',pickupPersonPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -784,6 +784,26 @@ function printService(i){
  overflow-wrap:anywhere!important;
 }
 
+
+/* V9.6.3.18.7.18: larger readable header typography; remove duplicated footer details */
+.sheet.onepage-compact>.head{padding:14px 18px!important;grid-template-columns:98px minmax(0,1fr)!important;gap:16px!important}
+.sheet.onepage-compact>.head img{width:88px!important;height:88px!important;min-width:88px!important;max-width:88px!important;min-height:88px!important;max-height:88px!important}
+.sheet.onepage-compact>.head h1{font-size:27px!important;line-height:1.18!important;letter-spacing:.8px!important;margin-bottom:7px!important}
+.sheet.onepage-compact>.head .address{font-size:14px!important;line-height:1.3!important;margin:3px 0 8px!important}
+.sheet.onepage-compact>.head .wa-pill,
+.sheet.onepage-compact>.head .bank-pill{font-size:12px!important;line-height:1.25!important;padding:7px 11px!important}
+.sheet.onepage-compact>.head .bank-pill p{font-size:11.5px!important;line-height:1.25!important}
+.sheet.onepage-compact>.head .tagline{font-size:12px!important;line-height:1.25!important;margin-top:5px!important}
+.sheet.onepage-compact>.foot{display:none!important}
+@media(max-width:520px){
+ .sheet.onepage-compact>.head{grid-template-columns:58px minmax(0,1fr)!important;gap:8px!important;padding:9px!important}
+ .sheet.onepage-compact>.head img{width:54px!important;height:54px!important;min-width:54px!important;max-width:54px!important;min-height:54px!important;max-height:54px!important}
+ .sheet.onepage-compact>.head h1{font-size:17px!important}
+ .sheet.onepage-compact>.head .address{font-size:9px!important}
+ .sheet.onepage-compact>.head .wa-pill,.sheet.onepage-compact>.head .bank-pill{font-size:8px!important;padding:4px!important}
+ .sheet.onepage-compact>.head .bank-pill p{font-size:8px!important}
+ .sheet.onepage-compact>.head .tagline{font-size:8px!important}
+}
 /* V9.6.3.18.7.17: compact horizontal banner inspired by supplied reference */
 .sheet.onepage-compact>.head{
  display:grid!important;
@@ -944,7 +964,7 @@ function printService(i){
  <div class="box half"><h3>Ketentuan garansi jasa</h3><p><b>Masa garansi:</b> ${days?days+' hari':'Tidak ada garansi'}<br><b>Status:</b> ${esc(warrantyState)}<br><b>Mulai:</b> ${warrantyStart}<br><b>Berakhir:</b> ${warrantyEnd}</p><p style="color:#526174">Garansi mulai berjalan pada tanggal drone diambil kembali oleh pemilik atau wakil yang ditunjuk, bukan pada tanggal perbaikan selesai. Garansi hanya berlaku untuk pekerjaan jasa yang tercantum pada nota. Tidak mencakup kerusakan baru, benturan, terkena air, kesalahan penggunaan, atau kerusakan di luar pekerjaan yang dilakukan.</p></div>
  <div class="box half history"><h3>Riwayat pengerjaan</h3>${(s.history||[]).map(h=>'<p>'+esc(h.date)+' — <b>'+esc(h.status)+'</b><br>'+esc(h.note)+'</p>').join('')||'<p>Belum ada riwayat.</p>'}</div>
  ${((s.intakePhotos||[]).length||s.photo||s.repairPhoto||(s.repairPhotos||[]).length)?'<div class="box" id="repairDocumentation"><h3>Dokumentasi Proses Pengerjaan</h3><div class="photos">'+((s.intakePhotos&&s.intakePhotos.length)?s.intakePhotos:(s.photo?[s.photo]:[])).map((photo,n)=>'<div class="photo-wrap"><p><b>Kondisi saat diterima '+(((s.intakePhotos||[]).length)>1?(n+1):'')+'</b></p><img class="photo" src="'+photo+'"></div>').join('')+(s.repairPhoto?'<div class="photo-wrap"><p><b>Hasil setelah perbaikan</b></p><img class="photo" src="'+s.repairPhoto+'"></div>':'')+(s.repairPhotos||[]).map((photo,n)=>'<div class="photo-wrap"><p><b>Dokumentasi proses '+(n+1)+'</b></p><img class="photo" src="'+photo+'"></div>').join('')+'</div></div>':''}
- <p class="thankyou" style="margin-top:18px">Terima kasih telah mempercayakan perangkat Anda kepada Service Drone Kendari.</p><div class="sign"><div><img class="stamp-image" style="max-width:190px;width:100%;height:92px;object-fit:contain;display:${s.pickupSignature?'block':'none'};margin:0 auto 4px" src="${s.pickupSignature||''}" alt="Tanda tangan pengambil"><div style="height:${s.pickupSignature?'0':'92px'}"></div><div class="sign-caption">${esc(s.pickupBy||s.customer)}<br>Pelanggan / Pengambil</div></div><div id="companySignBlock"><img id="companyStampImage" class="stamp-image" style="display:block;width:150px;height:68px;max-width:150px;object-fit:contain;object-position:center bottom;margin:0 auto 3px" src="${stampDefaultData}" alt="Stempel dan tanda tangan Service Drone Kendari"><div class="sign-caption">Service Drone Kendari<br>Admin / Teknisi</div></div></div><div class="foot"><b>SERVICE DRONE KENDARI</b><br>BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara<br>WhatsApp: 0811-4091-1550<br>Rekening BCA: 7910480345<br>Atas nama: Irwan S.Kom • Simpan nota ini sebagai bukti penerimaan dan pengerjaan service.</div></main>
+ <p class="thankyou" style="margin-top:18px">Terima kasih telah mempercayakan perangkat Anda kepada Service Drone Kendari.</p><div class="sign"><div><img class="stamp-image" style="max-width:190px;width:100%;height:92px;object-fit:contain;display:${s.pickupSignature?'block':'none'};margin:0 auto 4px" src="${s.pickupSignature||''}" alt="Tanda tangan pengambil"><div style="height:${s.pickupSignature?'0':'92px'}"></div><div class="sign-caption">${esc(s.pickupBy||s.customer)}<br>Pelanggan / Pengambil</div></div><div id="companySignBlock"><img id="companyStampImage" class="stamp-image" style="display:block;width:150px;height:68px;max-width:150px;object-fit:contain;object-position:center bottom;margin:0 auto 3px" src="${stampDefaultData}" alt="Stempel dan tanda tangan Service Drone Kendari"><div class="sign-caption">Service Drone Kendari<br>Admin / Teknisi</div></div></div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" onerror="window.pdfLibraryFailed=true"><\/script>
 <script>
 const STAMP_KEY="sdk_nota_stamp_signature_v1";const STAMP_SHOW_KEY="sdk_nota_stamp_show_v1";function stampStore(){try{return window.opener&&window.opener.localStorage?window.opener.localStorage:window.localStorage}catch(e){return null}}function initStampControls(){const store=stampStore(),img=document.getElementById("companyStampImage"),block=document.getElementById("companySignBlock"),toggle=document.getElementById("showCompanyStamp"),file=document.getElementById("replaceCompanyStamp"),status=document.getElementById("stampSettingStatus");let saved=null,show=true;try{saved=store&&store.getItem(STAMP_KEY);show=store?store.getItem(STAMP_SHOW_KEY)!=="0":true}catch(e){}if(saved)img.src=saved;toggle.checked=show;block.style.display=show?"block":"none";status.textContent=saved?"Gambar tersimpan aktif":"Gambar bawaan aktif";toggle.addEventListener("change",()=>{block.style.display=toggle.checked?"block":"none";try{if(store)store.setItem(STAMP_SHOW_KEY,toggle.checked?"1":"0")}catch(e){status.textContent="Tidak dapat menyimpan pengaturan"}});file.addEventListener("change",()=>{const f=file.files&&file.files[0];if(!f)return;if(!f.type.startsWith("image/")){alert("Pilih file gambar JPG atau PNG.");return}const reader=new FileReader();reader.onload=()=>{img.src=reader.result;block.style.display=toggle.checked?"block":"none";try{if(store){store.setItem(STAMP_KEY,reader.result);status.textContent="Gambar baru tersimpan"}else status.textContent="Gambar berubah untuk nota ini saja"}catch(e){status.textContent="Penyimpanan penuh; gambar hanya untuk nota ini"}};reader.readAsDataURL(f)})}document.addEventListener("DOMContentLoaded",()=>{initStampControls();initNotaExtraControls()});
