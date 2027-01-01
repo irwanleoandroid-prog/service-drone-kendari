@@ -302,7 +302,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.22 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.23 Nota Service KDI</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';x.repairPhotos ||= [];if(x.showRepairPhotos===undefined)x.showRepairPhotos=true;});let servicePhotoData=[],repairPhotoData='',repairPhotosData=[],pickupPhotoData='',pickupPersonPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1168,29 +1168,80 @@ function fitPrintNota(){
 }
 async function buildOnePageNotaPDF(sheet){
  if(typeof window.html2pdf!=="function")throw new Error("Pustaka pembuat PDF belum termuat. Pastikan internet aktif, muat ulang nota, lalu coba lagi.");
- const hadClass=sheet.classList.contains("pdf-one-page");
+ const hadPdf=sheet.classList.contains("pdf-one-page");
+ const hadCompact=sheet.classList.contains("onepage-compact");
  const oldStyle=sheet.getAttribute("style");
- sheet.classList.add("pdf-one-page","onepage-compact");
+ const sign=sheet.querySelector(".sign");
+ const companyBlock=sheet.querySelector("#companySignBlock");
+ const oldSignDisplay=sign?sign.style.display:"";
+ const oldCompanyDisplay=companyBlock?companyBlock.style.display:"";
  try{
-  sheet.style.position="static";sheet.style.left="auto";sheet.style.transform="none";
-  sheet.style.transformOrigin="initial";sheet.style.margin="0";sheet.style.marginBottom="0";
-  sheet.style.width="750px";sheet.style.maxWidth="750px";sheet.style.minHeight="0";sheet.style.height="auto";sheet.style.padding="22px";
-  // Render the note once to a canvas. Use a separate worker for the PDF
-  // container so the original paginated content is never layered underneath.
-  const canvas=await window.html2pdf().set({
+  sheet.classList.add("pdf-one-page","onepage-compact");
+  // Remove the A4 minimum-height and grid stretching that created the large
+  // blank band in the previous export. Keep the existing two-column design.
+  sheet.style.setProperty("position","static","important");
+  sheet.style.setProperty("left","auto","important");
+  sheet.style.setProperty("transform","none","important");
+  sheet.style.setProperty("transform-origin","initial","important");
+  sheet.style.setProperty("margin","0","important");
+  sheet.style.setProperty("width","750px","important");
+  sheet.style.setProperty("max-width","750px","important");
+  sheet.style.setProperty("min-height","0","important");
+  sheet.style.setProperty("height","auto","important");
+  sheet.style.setProperty("padding","22px","important");
+  sheet.style.setProperty("align-content","start","important");
+  sheet.style.setProperty("grid-auto-rows","min-content","important");
+  sheet.style.setProperty("row-gap","7px","important");
+  sheet.style.setProperty("overflow","visible","important");
+  const docs=sheet.querySelector("#repairDocumentation");
+  if(docs){
+   docs.style.setProperty("display","block","important");
+   docs.style.setProperty("grid-column","1 / -1","important");
+   docs.style.setProperty("margin-top","0","important");
+   docs.style.setProperty("break-inside","avoid","important");
+   docs.style.setProperty("page-break-inside","avoid","important");
+  }
+  if(sign){
+   sign.style.setProperty("display","grid","important");
+   sign.style.setProperty("grid-template-columns","1fr 1fr","important");
+   sign.style.setProperty("grid-column","1 / -1","important");
+   sign.style.setProperty("visibility","visible","important");
+   sign.style.setProperty("position","relative","important");
+   sign.style.setProperty("height","auto","important");
+   sign.style.setProperty("min-height","90px","important");
+   sign.style.setProperty("margin","10px 0 5px","important");
+  }
+  if(companyBlock && companyBlock.style.display==="none"){
+   // Respect the user's stamp toggle; do not force a hidden company stamp on.
+  }
+  // Wait for all photographs and the company stamp to finish loading before capture.
+  const imgs=Array.from(sheet.querySelectorAll("img"));
+  await Promise.all(imgs.map(img=>{
+   if(img.complete && img.naturalWidth>0) return Promise.resolve();
+   if(typeof img.decode==="function") return img.decode().catch(()=>undefined);
+   return new Promise(resolve=>{
+    const done=()=>resolve();
+    img.addEventListener("load",done,{once:true});
+    img.addEventListener("error",done,{once:true});
+    setTimeout(done,2500);
+   });
+  }));
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const fullHeight=Math.max(sheet.scrollHeight,sheet.offsetHeight,1);
+  sheet.style.setProperty("height",fullHeight+"px","important");
+  const worker=window.html2pdf().set({
    margin:0,
-   html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:770},
+   image:{type:"jpeg",quality:0.96},
+   html2canvas:{
+    scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false,
+    windowWidth:790,windowHeight:fullHeight,height:fullHeight,scrollY:0
+   },
    jsPDF:{unit:"mm",format:"a4",orientation:"portrait",compress:true}
-  }).from(sheet).toCanvas().get("canvas");
+  }).from(sheet);
+  const canvas=await worker.toCanvas().get("canvas");
   if(!canvas||!canvas.width||!canvas.height)throw new Error("Nota tidak berhasil dirender.");
-  const pdfWorker=window.html2pdf().set({
-   margin:0,
-   html2canvas:{scale:1,useCORS:true,backgroundColor:"#ffffff",logging:false},
-   jsPDF:{unit:"mm",format:"a4",orientation:"portrait",compress:true}
-  }).from(sheet).toPdf();
-  const pdf=await pdfWorker.get("pdf");
+  const pdf=await worker.toPdf().get("pdf");
   if(!pdf||typeof pdf.output!=="function"||typeof pdf.addImage!=="function")throw new Error("Mesin PDF belum siap. Muat ulang nota dan coba kembali.");
-  // Remove every page generated by the worker and create one clean A4 page.
   const oldPages=pdf.internal&&pdf.internal.getNumberOfPages?pdf.internal.getNumberOfPages():1;
   for(let page=oldPages;page>=1;page--)pdf.deletePage(page);
   pdf.addPage("a4","portrait");
@@ -1198,11 +1249,14 @@ async function buildOnePageNotaPDF(sheet){
   const fit=Math.min(maxW/canvas.width,maxH/canvas.height);
   const w=canvas.width*fit,hh=canvas.height*fit;
   const x=(pageW-w)/2,y=(pageH-hh)/2;
-  pdf.addImage(canvas.toDataURL("image/jpeg",0.95),"JPEG",x,y,w,hh,undefined,"FAST");
+  pdf.addImage(canvas.toDataURL("image/jpeg",0.96),"JPEG",x,y,w,hh,undefined,"FAST");
   return pdf.output("blob");
  }finally{
+  if(sign)sign.style.display=oldSignDisplay;
+  if(companyBlock)companyBlock.style.display=oldCompanyDisplay;
   if(oldStyle===null)sheet.removeAttribute("style");else sheet.setAttribute("style",oldStyle);
-  if(!hadClass)sheet.classList.remove("pdf-one-page");
+  if(!hadPdf)sheet.classList.remove("pdf-one-page");
+  if(!hadCompact)sheet.classList.remove("onepage-compact");
  }
 }
 async function shareNotaPDF(){
