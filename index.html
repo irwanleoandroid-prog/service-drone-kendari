@@ -302,7 +302,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.18 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.19 Nota Service KDI</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';x.repairPhotos ||= [];if(x.showRepairPhotos===undefined)x.showRepairPhotos=true;});let servicePhotoData=[],repairPhotoData='',repairPhotosData=[],pickupPhotoData='',pickupPersonPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -953,6 +953,22 @@ function printService(i){
 .sheet.onepage-compact .sign .stamp-image{height:44px!important;max-width:115px!important}
 .sheet.onepage-compact>.thankyou{font-size:10px!important;margin:3px 0!important}
 .sheet.onepage-compact .foot{margin-top:5px!important;padding-top:5px!important;font-size:9px!important;line-height:1.25!important}
+
+/* V9.6.3.18.7.19: improve readability of the header tagline */
+.sheet.onepage-compact>.head .tagline{
+ font-size:16px!important;
+ line-height:1.3!important;
+ font-weight:600!important;
+ letter-spacing:.15px!important;
+ margin-top:7px!important;
+}
+@media(max-width:520px){
+ .sheet.onepage-compact>.head .tagline{
+  font-size:12px!important;
+  line-height:1.25!important;
+  margin-top:5px!important;
+ }
+}
 </style><main class="sheet"><div class="head"><img class="logo" src="logo-service-drone.webp" alt="Logo Service Drone Kendari"><div class="brand"><h1>SERVICE DRONE KENDARI</h1><p class="address">BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara</p><div class="head-contact-row"><p class="wa-pill"><b>WhatsApp</b> 0811-4091-1550</p><div class="bank-pill" id="bankDetailsBlock"><p><b>Rekening BCA:</b> 7910480345<br><b>Atas nama:</b> Irwan S.Kom</p></div></div><p class="tagline">Nota penerimaan, pemeriksaan, dan pengerjaan drone</p></div></div>
  <div class="doc-title"><h2>BUKTI SERVICE DRONE</h2><span class="tag">${esc(s.status)}</span></div>
  <div class="meta"><p><b>No. Service</b><br>${esc(s.id)}<br><b>Tanggal masuk</b><br>${esc(s.date)}</p><p><b>Garansi jasa</b><br>${days?days+' hari':'Tanpa garansi'}<br><b>Status pengerjaan</b><br>${esc(s.status)}<br><b>Status garansi</b><br>${esc(warrantyState)}</p></div>
