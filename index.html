@@ -302,7 +302,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.13 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.14 Nota Service KDI</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';x.repairPhotos ||= [];if(x.showRepairPhotos===undefined)x.showRepairPhotos=true;});let servicePhotoData=[],repairPhotoData='',repairPhotosData=[],pickupPhotoData='',pickupPersonPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -735,9 +735,21 @@ function printService(i){
 .sheet.onepage-compact .sign .stamp-image{height:42px!important;max-width:100px!important}
 .sheet.onepage-compact .foot{margin-top:7px!important;padding-top:5px!important;font-size:8px!important;line-height:1.25!important}
 
+
+/* V9.6.3.18.7.14: refined layout and stamp alignment */
+.sheet.onepage-compact{width:750px!important;max-width:750px!important}
+.sheet.onepage-compact>.box.half{align-self:stretch}
+.sheet.onepage-compact>.box.history{grid-column:auto!important}
+.sheet.onepage-compact .history p{font-size:9.2px!important;line-height:1.25!important;margin:3px 0!important;padding-bottom:4px!important;overflow-wrap:anywhere!important}
+.sheet.onepage-compact .sign{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:end!important;justify-items:center!important;gap:24px!important;margin:10px 0 5px!important}
+.sheet.onepage-compact .sign>div{width:100%!important;min-height:74px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important}
+.sheet.onepage-compact .sign>div:first-child .stamp-image{height:52px!important;max-width:125px!important;object-fit:contain!important}
+.sheet.onepage-compact .sign #companyStampImage{display:block!important;width:150px!important;max-width:150px!important;height:68px!important;object-fit:contain!important;object-position:center bottom!important;margin:0 auto 3px!important}
+.sheet.onepage-compact .sign .sign-caption{width:78%!important;margin:0 auto!important;padding-top:5px!important;font-size:9px!important;line-height:1.2!important;text-align:center!important}
+.sheet.onepage-compact .foot{margin-top:6px!important}
 /* V9.6.3.18.7.13: refined narrow A4 grid, larger readable type */
 .sheet.onepage-compact{
- width:720px!important;max-width:720px!important;box-sizing:border-box!important;
+ width:750px!important;max-width:750px!important;box-sizing:border-box!important;
  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
  gap:7px!important;padding:24px!important;background:#fff!important;
  border-top-width:5px!important;box-shadow:0 3px 16px #0f172a18!important
@@ -785,10 +797,9 @@ function printService(i){
  <div class="box full"><h3>Rincian biaya per kerusakan</h3><table class="cost">${(s.damageItems&&s.damageItems.length?s.damageItems:[{description:s.problem||"Jasa service",cost:s.estimate||0}]).map((item,index)=>`<tr><td>${esc(item.description||("Kerusakan "+(index+1)))}</td><td>${rupiah(item.cost)}</td></tr>`).join("")}<tr><td><b>Total estimasi</b></td><td><b>${rupiah(s.estimate)}</b></td></tr><tr><td>DP diterima</td><td>${rupiah(s.dp)}</td></tr><tr><td class="grand">Sisa pembayaran dari estimasi</td><td class="grand">${rupiah(remaining)}</td></tr></table></div>
  
  <div class="box half"><h3>Ketentuan garansi jasa</h3><p><b>Masa garansi:</b> ${days?days+' hari':'Tidak ada garansi'}<br><b>Status:</b> ${esc(warrantyState)}<br><b>Mulai:</b> ${warrantyStart}<br><b>Berakhir:</b> ${warrantyEnd}</p><p style="color:#526174">Garansi mulai berjalan pada tanggal drone diambil kembali oleh pemilik atau wakil yang ditunjuk, bukan pada tanggal perbaikan selesai. Garansi hanya berlaku untuk pekerjaan jasa yang tercantum pada nota. Tidak mencakup kerusakan baru, benturan, terkena air, kesalahan penggunaan, atau kerusakan di luar pekerjaan yang dilakukan.</p></div>
- ${((s.intakePhotos||[]).length||s.photo||s.repairPhoto||(s.repairPhotos||[]).length)?'<div class="box" id="repairDocumentation"><h3>Dokumentasi Proses Pengerjaan</h3><div class="photos">'+((s.intakePhotos&&s.intakePhotos.length)?s.intakePhotos:(s.photo?[s.photo]:[])).map((photo,n)=>'<div class="photo-wrap"><p><b>Kondisi saat diterima '+(((s.intakePhotos||[]).length)>1?(n+1):'')+'</b></p><img class="photo" src="'+photo+'"></div>').join('')+(s.repairPhoto?'<div class="photo-wrap"><p><b>Hasil setelah perbaikan</b></p><img class="photo" src="'+s.repairPhoto+'"></div>':'')+(s.repairPhotos||[]).map((photo,n)=>'<div class="photo-wrap"><p><b>Dokumentasi proses '+(n+1)+'</b></p><img class="photo" src="'+photo+'"></div>').join('')+'</div></div>':''}
  <div class="box half history"><h3>Riwayat pengerjaan</h3>${(s.history||[]).map(h=>'<p>'+esc(h.date)+' — <b>'+esc(h.status)+'</b><br>'+esc(h.note)+'</p>').join('')||'<p>Belum ada riwayat.</p>'}</div>
- <div class="box half"><div class="qrrow"><img class="qr" src="${qrUrl}" alt="QR detail service"><p><b>Identitas nota</b><br>Scan QR untuk membaca identitas service ini.<br><span style="color:#64748b;font-size:10px">QR dibuat melalui layanan daring; perlu internet saat memuat QR.</span></p></div></div>
- <p class="thankyou" style="margin-top:18px">Terima kasih telah mempercayakan perangkat Anda kepada Service Drone Kendari.</p><div class="sign"><div><img class="stamp-image" style="max-width:190px;width:100%;height:92px;object-fit:contain;display:${s.pickupSignature?'block':'none'};margin:0 auto 4px" src="${s.pickupSignature||''}" alt="Tanda tangan pengambil"><div style="height:${s.pickupSignature?'0':'92px'}"></div><div class="sign-caption">${esc(s.pickupBy||s.customer)}<br>Pelanggan / Pengambil</div></div><div id="companySignBlock"><img id="companyStampImage" class="stamp-image" src="${stampDefaultData}" alt="Stempel dan tanda tangan Service Drone Kendari"><div class="sign-caption">Service Drone Kendari<br>Admin / Teknisi</div></div></div><div class="foot"><b>SERVICE DRONE KENDARI</b><br>BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara<br>WhatsApp: 0811-4091-1550<br>Rekening BCA: 7910480345<br>Atas nama: Irwan S.Kom • Simpan nota ini sebagai bukti penerimaan dan pengerjaan service.</div></main>
+ ${((s.intakePhotos||[]).length||s.photo||s.repairPhoto||(s.repairPhotos||[]).length)?'<div class="box" id="repairDocumentation"><h3>Dokumentasi Proses Pengerjaan</h3><div class="photos">'+((s.intakePhotos&&s.intakePhotos.length)?s.intakePhotos:(s.photo?[s.photo]:[])).map((photo,n)=>'<div class="photo-wrap"><p><b>Kondisi saat diterima '+(((s.intakePhotos||[]).length)>1?(n+1):'')+'</b></p><img class="photo" src="'+photo+'"></div>').join('')+(s.repairPhoto?'<div class="photo-wrap"><p><b>Hasil setelah perbaikan</b></p><img class="photo" src="'+s.repairPhoto+'"></div>':'')+(s.repairPhotos||[]).map((photo,n)=>'<div class="photo-wrap"><p><b>Dokumentasi proses '+(n+1)+'</b></p><img class="photo" src="'+photo+'"></div>').join('')+'</div></div>':''}
+ <p class="thankyou" style="margin-top:18px">Terima kasih telah mempercayakan perangkat Anda kepada Service Drone Kendari.</p><div class="sign"><div><img class="stamp-image" style="max-width:190px;width:100%;height:92px;object-fit:contain;display:${s.pickupSignature?'block':'none'};margin:0 auto 4px" src="${s.pickupSignature||''}" alt="Tanda tangan pengambil"><div style="height:${s.pickupSignature?'0':'92px'}"></div><div class="sign-caption">${esc(s.pickupBy||s.customer)}<br>Pelanggan / Pengambil</div></div><div id="companySignBlock"><img id="companyStampImage" class="stamp-image" style="display:block;width:150px;height:68px;max-width:150px;object-fit:contain;object-position:center bottom;margin:0 auto 3px" src="${stampDefaultData}" alt="Stempel dan tanda tangan Service Drone Kendari"><div class="sign-caption">Service Drone Kendari<br>Admin / Teknisi</div></div></div><div class="foot"><b>SERVICE DRONE KENDARI</b><br>BTN Resky 3 Anggoeya Blok E No. 11, Kel. Anggoeya, Kec. Poasia, Kota Kendari, Sulawesi Tenggara<br>WhatsApp: 0811-4091-1550<br>Rekening BCA: 7910480345<br>Atas nama: Irwan S.Kom • Simpan nota ini sebagai bukti penerimaan dan pengerjaan service.</div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" onerror="window.pdfLibraryFailed=true"><\/script>
 <script>
 const STAMP_KEY="sdk_nota_stamp_signature_v1";const STAMP_SHOW_KEY="sdk_nota_stamp_show_v1";function stampStore(){try{return window.opener&&window.opener.localStorage?window.opener.localStorage:window.localStorage}catch(e){return null}}function initStampControls(){const store=stampStore(),img=document.getElementById("companyStampImage"),block=document.getElementById("companySignBlock"),toggle=document.getElementById("showCompanyStamp"),file=document.getElementById("replaceCompanyStamp"),status=document.getElementById("stampSettingStatus");let saved=null,show=true;try{saved=store&&store.getItem(STAMP_KEY);show=store?store.getItem(STAMP_SHOW_KEY)!=="0":true}catch(e){}if(saved)img.src=saved;toggle.checked=show;block.style.display=show?"block":"none";status.textContent=saved?"Gambar tersimpan aktif":"Gambar bawaan aktif";toggle.addEventListener("change",()=>{block.style.display=toggle.checked?"block":"none";try{if(store)store.setItem(STAMP_SHOW_KEY,toggle.checked?"1":"0")}catch(e){status.textContent="Tidak dapat menyimpan pengaturan"}});file.addEventListener("change",()=>{const f=file.files&&file.files[0];if(!f)return;if(!f.type.startsWith("image/")){alert("Pilih file gambar JPG atau PNG.");return}const reader=new FileReader();reader.onload=()=>{img.src=reader.result;block.style.display=toggle.checked?"block":"none";try{if(store){store.setItem(STAMP_KEY,reader.result);status.textContent="Gambar baru tersimpan"}else status.textContent="Gambar berubah untuk nota ini saja"}catch(e){status.textContent="Penyimpanan penuh; gambar hanya untuk nota ini"}};reader.readAsDataURL(f)})}document.addEventListener("DOMContentLoaded",()=>{initStampControls();initNotaExtraControls()});
@@ -877,16 +888,16 @@ function fitNotaPreview(){
  sheet.classList.add("onepage-compact");
  sheet.style.maxWidth="none";sheet.style.minHeight="0";sheet.style.height="auto";
  sheet.style.padding="22px";sheet.style.margin="0";
- const vw=Math.max(300,Math.min(window.innerWidth-28,720));
- let scale=Math.min(1,vw/720);
+ const vw=Math.max(300,Math.min(window.innerWidth-28,750));
+ let scale=Math.min(1,vw/750);
  for(let i=0;i<4;i++){
-  sheet.style.width=(720)+"px";
+  sheet.style.width=(750)+"px";
   const naturalH=Math.max(sheet.scrollHeight,1);
   const next=Math.min(1,vw/Math.max(parseFloat(sheet.style.width)||794,1),(vw*1.4142)/naturalH);
   if(Math.abs(next-scale)<0.005){scale=next;break}
   scale=next;
  }
- sheet.style.width=(720)+"px";
+ sheet.style.width=(750)+"px";
  const naturalH=Math.max(sheet.scrollHeight,1);
  sheet.style.position="relative";sheet.style.left="50%";
  sheet.style.transformOrigin="top center";
@@ -944,8 +955,8 @@ async function buildOnePageNotaPDF(sheet){
  try{
   sheet.style.position="static";sheet.style.left="auto";sheet.style.transform="none";
   sheet.style.transformOrigin="initial";sheet.style.margin="0";sheet.style.marginBottom="0";
-  sheet.style.width="720px";sheet.style.maxWidth="720px";sheet.style.minHeight="0";sheet.style.height="auto";sheet.style.padding="22px";
-  const canvas=await window.html2pdf().set({html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:740}}).from(sheet).toCanvas().get("canvas");
+  sheet.style.width="750px";sheet.style.maxWidth="750px";sheet.style.minHeight="0";sheet.style.height="auto";sheet.style.padding="22px";
+  const canvas=await window.html2pdf().set({html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:770}}).from(sheet).toCanvas().get("canvas");
   if(!canvas||!canvas.width||!canvas.height)throw new Error("Halaman nota tidak berhasil dirender.");
   const JsPDF=(window.jspdf&&window.jspdf.jsPDF)||window.jsPDF;
   if(!JsPDF)throw new Error("Komponen PDF belum tersedia. Muat ulang nota dan coba lagi.");
