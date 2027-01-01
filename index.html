@@ -302,7 +302,7 @@ button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--blue)
   </form>
  </div>
 </div>
-<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.20 Nota Service KDI</div>
+<div class="bottom">SERVICE DRONE KENDARI • Sistem Kasir & Service • V9.6.3.18.7.21 Nota Service KDI</div>
 <script>
 const KEY='sdk_pos_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"services":[],"sales":[],"stock":[],"expenses":[]}');db.expenses ||= [];db.customers ||= [];db.services.forEach(x=>{x.labor ||= 0;x.partsCost ||= 0;x.history ||= [];x.diagnosis ||= '';if(x.warrantyDays===undefined)x.warrantyDays=7;x.repairPhoto ||= '';x.repairPhotos ||= [];if(x.showRepairPhotos===undefined)x.showRepairPhotos=true;});let servicePhotoData=[],repairPhotoData='',repairPhotosData=[],pickupPhotoData='',pickupPersonPhotoData='',pickupSignatureData='',signatureDrawing=false;
 const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1167,7 +1167,7 @@ function fitPrintNota(){
  window.print();
 }
 async function buildOnePageNotaPDF(sheet){
- if(typeof window.html2pdf!=="function")throw new Error("Pustaka PDF belum termuat. Periksa koneksi internet lalu coba lagi.");
+ if(typeof window.html2pdf!=="function")throw new Error("Pustaka pembuat PDF belum termuat. Pastikan internet aktif, muat ulang nota, lalu coba lagi.");
  const hadClass=sheet.classList.contains("pdf-one-page");
  const oldStyle=sheet.getAttribute("style");
  sheet.classList.add("pdf-one-page","onepage-compact");
@@ -1175,16 +1175,27 @@ async function buildOnePageNotaPDF(sheet){
   sheet.style.position="static";sheet.style.left="auto";sheet.style.transform="none";
   sheet.style.transformOrigin="initial";sheet.style.margin="0";sheet.style.marginBottom="0";
   sheet.style.width="750px";sheet.style.maxWidth="750px";sheet.style.minHeight="0";sheet.style.height="auto";sheet.style.padding="22px";
-  const canvas=await window.html2pdf().set({html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:770}}).from(sheet).toCanvas().get("canvas");
-  if(!canvas||!canvas.width||!canvas.height)throw new Error("Halaman nota tidak berhasil dirender.");
-  const JsPDF=(window.jspdf&&window.jspdf.jsPDF)||window.jsPDF;
-  if(!JsPDF)throw new Error("Komponen PDF belum tersedia. Muat ulang nota dan coba lagi.");
-  const pdf=new JsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true});
+  const worker=window.html2pdf().set({
+   margin:0,
+   image:{type:"jpeg",quality:0.96},
+   html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:770},
+   jsPDF:{unit:"mm",format:"a4",orientation:"portrait",compress:true},
+   pagebreak:{mode:["css","legacy"]}
+  }).from(sheet);
+  const canvas=await worker.toCanvas().get("canvas");
+  if(!canvas||!canvas.width||!canvas.height)throw new Error("Nota tidak berhasil dirender.");
+  const pdf=await worker.toPdf().get("pdf");
+  if(!pdf||typeof pdf.output!=="function"||typeof pdf.addImage!=="function")throw new Error("Mesin PDF belum siap. Muat ulang nota dan coba kembali.");
+  const pageCount=pdf.internal&&pdf.internal.getNumberOfPages?pdf.internal.getNumberOfPages():1;
+  // Paint the complete note as one proportionally fitted image on A4 page 1,
+  // then discard any overflow pages created by the automatic paginator.
   const pageW=210,pageH=297,margin=5,maxW=pageW-margin*2,maxH=pageH-margin*2;
   const fit=Math.min(maxW/canvas.width,maxH/canvas.height);
-  const w=canvas.width*fit,h=canvas.height*fit;
-  const x=(pageW-w)/2,y=(pageH-h)/2;
-  pdf.addImage(canvas.toDataURL("image/jpeg",0.94),"JPEG",x,y,w,h,undefined,"FAST");
+  const w=canvas.width*fit,hh=canvas.height*fit;
+  const x=(pageW-w)/2,y=(pageH-hh)/2;
+  pdf.setPage(1);
+  pdf.addImage(canvas.toDataURL("image/jpeg",0.95),"JPEG",x,y,w,hh,undefined,"FAST");
+  for(let page=pageCount;page>=2;page--)pdf.deletePage(page);
   return pdf.output("blob");
  }finally{
   if(oldStyle===null)sheet.removeAttribute("style");else sheet.setAttribute("style",oldStyle);
