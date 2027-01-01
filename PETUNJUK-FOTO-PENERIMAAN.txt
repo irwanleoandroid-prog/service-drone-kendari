@@ -1,0 +1,5 @@
+V9.6.3.18.7.2 - Foto kondisi drone saat diterima
+Fitur: pilih beberapa foto dari galeri atau ambil foto dengan kamera, maksimal 4 foto.
+Foto dikompres ke JPEG agar ukuran penyimpanan lokal lebih hemat.
+Data lama tetap kompatibel melalui field photo; foto baru juga disimpan pada intakePhotos.
+Unggah index.html dan sw.js ke folder utama GitHub Pages. Jangan menghapus data aplikasi.

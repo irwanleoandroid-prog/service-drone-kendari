@@ -1,0 +1,3 @@
+V9.6.3.18.7.5 - Pilihan tipe drone manual
+Pilih 'Isi tipe drone manual' pada pilihan Jenis drone, lalu ketik model yang tidak tersedia di daftar. Model yang diketik akan disimpan sebagai tipe drone pada data service. Model DJI Neo, Air 3S, Autel, dan tipe lainnya dapat dimasukkan.
+Unggah index.html dan sw.js ke root GitHub Pages. Jangan reset atau hapus data transaksi.

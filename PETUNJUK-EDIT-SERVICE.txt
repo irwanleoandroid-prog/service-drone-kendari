@@ -1,0 +1,5 @@
+V9.6.3.18.7.4 - Edit data service
+Tombol Edit Data ditambahkan pada kartu service mobile dan tabel desktop.
+Admin dapat memperbarui nama pelanggan, WhatsApp, jenis drone, nomor seri, rincian kerusakan dan biaya per item, DP, garansi, biaya teknisi, biaya sparepart, serta mengganti foto penerimaan (maksimal 4 foto).
+Status, nomor service, tanggal pendaftaran, foto dokumentasi proses, riwayat sebelumnya, dan data pengambilan dipertahankan.
+Unggah index.html dan sw.js ke root GitHub Pages. Jangan menghapus data aplikasi.

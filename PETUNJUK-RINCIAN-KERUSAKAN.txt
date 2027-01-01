@@ -1,0 +1,6 @@
+V9.6.3.18.7.3 - Rincian kerusakan dan biaya per item
+Form service mendukung hingga 12 item kerusakan, masing-masing dengan biaya sendiri.
+Total estimasi dihitung otomatis dari jumlah biaya setiap item.
+Data lama tetap kompatibel; jika tidak memiliki damageItems, nota menggunakan problem dan estimate lama.
+Fitur foto penerimaan maksimal 4 foto dari versi 18.7.2 tetap dipertahankan.
+Unggah index.html dan sw.js ke folder utama GitHub Pages. Jangan menghapus data aplikasi.
